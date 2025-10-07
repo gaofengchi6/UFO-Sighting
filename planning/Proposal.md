@@ -46,7 +46,7 @@ We will build our own REST API that processes and serves data to the front end. 
 Map View:
 - Loads sightings as markers or clusters
 - Click marker -> show popup or sidebar with sighting info
-- Popup -> Sighting date/time, location, shape, duration, shortened desctiption.
+- Popup -> Sighting date/time, location, shape, duration, shortened description.
 - Filters on the sidebar on the left (date range, country, shape)
 - Bottom bar: quick stats
 
@@ -67,7 +67,7 @@ Analytics View:
 ---
 
 ## Features and Priorities
-- **Interactive Map:** TODO: Before submission: find a way for an interactive map to display, a js library like leaflet: https://leafletjs.com/
+- **Interactive Map:** For interactive map visualization
 - **Filtering:** Filter by year range, region, and UFO shape.  
 - **Tooltips:** Hover to view sighting details (city, date, shape, duration).  
 - **Shape Distribution Chart:** Show what types of UFOs are most common.  

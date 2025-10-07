@@ -1,7 +1,7 @@
 # Team Policies
 
 ## Role
-- coordinator: Alexander
+- monitor: Alexander
 - monitor: Fengchi
 
 ## Meetings - 3 times a week
@@ -13,12 +13,12 @@
 ## Communication
 - Primary Platform: GitLab
 - Issues: For all task tracking, questions and discussions related to specific features or bugs.
-- Each one will set up GitLab notifcation ot be notified.
+- Each one will set up GitLab notifcation to be notified.
 - Other social media for quick progress checking & questions.
 
 ### Response Time:
 - We agree to respond to messages within 24 hours on weekdays, 48 hours on weekends.
-- GitLab MR should be responded within 24 hours on weekdays, 47 hours on weekends.
+- GitLab MR should be responded within 24 hours on weekdays, 48 hours on weekends.
 
 
 ## Agreement
