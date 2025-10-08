@@ -42,7 +42,7 @@ We will build our own REST API that processes and serves data to the front end. 
 ---
 
 ## Views
-[Wireframes Image](Wireframes.png)
+![Wireframes Image](Wireframes.png)
 Map View:
 - Loads sightings as markers or clusters
 - Click marker -> show popup or sidebar with sighting info
