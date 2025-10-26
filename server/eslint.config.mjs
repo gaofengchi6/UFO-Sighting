@@ -4,6 +4,7 @@ import js from '@eslint/js';
 export default [
   // files to ignore entirely
   {
+    files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
     ignores: [
       '**/node_modules/*', 
       '**/dist/*', 

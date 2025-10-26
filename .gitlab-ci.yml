@@ -46,7 +46,7 @@ lint-server:
 lint-client:
   stage: lint 
   script:
-    - cd client && ./node_modules/eslint/bin/eslint.js --ext js,jsx,mjs,cjs .
+    - cd client && npx eslint .
   allow_failure: false
 
 build-frontend:
