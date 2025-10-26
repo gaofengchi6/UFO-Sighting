@@ -1,8 +1,8 @@
 # Team Policies
 
 ## Role
-- monitor: Alexander
-- monitor: Fengchi
+- coordinator: Alexander
+- checker: Fengchi
 
 ## Meetings - 3 times a week
 - In-class progress report: Once a week to report team progress with instructor.
