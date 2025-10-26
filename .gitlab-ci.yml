@@ -10,6 +10,7 @@ workflow:
     - if: $CI_COMMIT_TAG
   # commit made to the default branch (usually main)
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
     - if: $CI_COMMIT_BRANCH == "staging"
 
 stages:
@@ -55,11 +56,10 @@ build-frontend:
   only:
     refs:
       - main
+      - master
       - staging
   artifacts:
     expire_in: 1 days
     when: on_success
     paths:
       - client/build
-
-# to do:  add tests
