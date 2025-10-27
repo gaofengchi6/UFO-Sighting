@@ -1,7 +1,50 @@
-import db from './db.js';
+import {db} from './db.js';
 import fs from 'fs';
 import process from 'process';
 import csv from 'csv-parser';
-
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 process.loadEnvFile();
 
+async function importUFOData() {
+  const dbName = process.env.DB_NAME;
+  const collectionName = 'sightings';
+  const filePath = path.join(__dirname, 'data', 'complete.csv');
+  
+  await db.connect(dbName);
+  await db.setCollection(collectionName);
+  const results = [];
+  fs.createReadStream(filePath).
+    pipe(csv()).
+    on('data', row => {
+      results.push({
+        data: row.datetime,
+        city: row.city,
+        state: row.state,
+        country: row.country,
+        shape: row.shape,
+        durationSeconds: row.duration_seconds,
+        durationHM: row.duration_hours_or_min,
+        comments: row.comments,
+        datePosted: row.datePosted,
+        latitude: parseFloat(row.latitude),
+        longitude: parseFloat(row.longitude)
+      });
+    }).
+    on('end', async () => {
+      try {
+        await db.collection.insertMany(results);
+        // eslint-disable-next-line no-console
+        console.log('UFO data imported successfully.');
+      } catch (error) {
+        console.error('Error inserting data into the database:', error);
+      } finally {
+        await db.close();
+      }
+    });
+}
+
+
+importUFOData();
