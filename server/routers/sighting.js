@@ -33,8 +33,8 @@ router.get('/', async (req, res) => {
       }
     }
 
-    const data = await db.getAllSightings();
-    
+    const data = await db.getAllSightings(query);
+
     res.status(200).json(data);
   } catch (error) {
     console.error(error);
