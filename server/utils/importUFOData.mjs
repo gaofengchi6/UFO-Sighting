@@ -25,7 +25,7 @@ async function importUFOData() {
       const lon = parseFloat(row.longitude);
 
       results.push({
-        date: row.date_time,
+        date: row.datetime,
         city: row.city,
         state: row.state,
         country: row.country,

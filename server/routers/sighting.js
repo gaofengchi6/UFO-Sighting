@@ -23,14 +23,7 @@ router.get('/', async (req, res) => {
     }
 
     if (year) {
-      const yearNum = parseInt(year);
-      if (!isNaN(yearNum)) {
-        query.date = {
-          // From the start of the year to the start of the next year
-          $gte: new Date(`${yearNum}/01/01`),
-          $lt: new Date(`${yearNum}/12/31`)
-        };
-      }
+      query.date = { $regex: new RegExp(`\\b${year}\\b`) };
     }
 
     const data = await db.getAllSightings(query);
