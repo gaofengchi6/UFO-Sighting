@@ -21,6 +21,9 @@ async function importUFOData() {
   fs.createReadStream(filePath).
     pipe(csv()).
     on('data', row => {
+      const lat = parseFloat(row.latitude);
+      const lon = parseFloat(row.longitude);
+
       results.push({
         data: row.datetime,
         city: row.city,
@@ -31,8 +34,11 @@ async function importUFOData() {
         durationHM: row.duration_hours_or_min,
         comments: row.comments,
         datePosted: row.datePosted,
-        latitude: parseFloat(row.latitude),
-        longitude: parseFloat(row.longitude)
+        // GeoJSON format for location
+        location: {
+          type: 'Point',
+          coordinates: [lon, lat]
+        }
       });
     }).
     on('end', async () => {
