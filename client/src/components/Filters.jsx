@@ -30,6 +30,7 @@ export default function Filters({ onFilter }) {
         value={country}
         onChange={(e) => setCountry(e.target.value)}
       />
+      <button type="submit">Apply Filters</button>
     </form>
   );
 }
