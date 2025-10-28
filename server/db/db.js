@@ -47,11 +47,16 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
-  async getAllSightings() {
+  async getAllSightings(filter = {}) {
     if (!this.collection) {
       throw new Error('Collection not set.');
     }
-    return await this.collection.find({}).limit(100).toArray();
+
+    if (typeof filter !== 'object' || Array.isArray(filter)) {
+      throw new Error('Filter must be an object.');
+    }
+
+    return await this.collection.find(filter).limit(100).toArray();
   }
 }
 
