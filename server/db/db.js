@@ -47,6 +47,12 @@ class DB {
     this.collection = null;
   }
   //your additional queries here
+  async getAllSightings() {
+    if (!this.collection) {
+      throw new Error('Collection not set.');
+    }
+    return await this.collection.find({}).limit(100).toArray();
+  }
 }
 
 export const db = new DB();
