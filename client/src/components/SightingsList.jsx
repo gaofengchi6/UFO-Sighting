@@ -15,15 +15,15 @@ export default function SightingsList({ data }) {
         </tr>
       </thead>
       <tbody>
-        {data.map((item) => (
+        {data.map((item) => 
           <tr key={item._id}>
             <td>{item.date}</td>
             <td>{item.city}</td>
             <td>{item.country?.toUpperCase()}</td>
             <td>{item.shape}</td>
-            <td>{item.comments?.slice(0, 50)}...</td>
+            <td>{item.comments}...</td>
           </tr>
-        ))}
+        )}
       </tbody>
     </table>
   );

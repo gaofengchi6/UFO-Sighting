@@ -1,42 +1,102 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
+/* ====== Base Layout ====== */
+body {
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: #f5f6fa;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+.app {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 2rem;
+}
+
+/* ====== Heading ====== */
+h1 {
   text-align: center;
+  font-size: 1.8rem;
+  color: #1e272e;
+  margin-bottom: 1.5rem;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+/* ====== Filters Form ====== */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.filters input {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: border-color 0.2s ease-in-out;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.filters input:focus {
+  outline: none;
+  border-color: #4b7bec;
 }
 
-.card {
-  padding: 2em;
+.filters button {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background-color: #4b7bec;
+  color: white;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.25s;
 }
 
-.read-the-docs {
-  color: #888;
+.filters button:hover {
+  background-color: #3867d6;
+}
+
+/* ====== Table ====== */
+.sightings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sightings-table th,
+.sightings-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.sightings-table th {
+  background-color: #f1f2f6;
+  font-weight: 600;
+  color: #2f3640;
+}
+
+.sightings-table tr:hover {
+  background-color: #f7f9fb;
+}
+
+.sightings-table td {
+  font-size: 0.95rem;
+  color: #353b48;
+}
+
+/* ====== Status Messages ====== */
+.error {
+  color: #d63031;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+p {
+  text-align: center;
+  color: #636e72;
 }
