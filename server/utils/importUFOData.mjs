@@ -1,4 +1,4 @@
-import {db} from './db.js';
+import {db} from '../db/db.js';
 import fs from 'fs';
 import process from 'process';
 import csv from 'csv-parser';
@@ -11,11 +11,13 @@ process.loadEnvFile();
 async function importUFOData() {
   const dbName = process.env.DB_NAME;
   const collectionName = 'sightings';
-  const filePath = path.join(__dirname, 'data', 'complete.csv');
+  const filePath = path.join(__dirname, '../db/data', 'complete.csv');
   
   await db.connect(dbName);
   await db.setCollection(collectionName);
+
   const results = [];
+  
   fs.createReadStream(filePath).
     pipe(csv()).
     on('data', row => {
