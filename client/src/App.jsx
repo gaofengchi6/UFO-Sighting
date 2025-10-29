@@ -5,7 +5,6 @@ import Filters from './components/Filters';
 import SightingsList from './components/SightingsList';
 
 function App() {
-  const [filters, setFilters] = useState({});
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
 
