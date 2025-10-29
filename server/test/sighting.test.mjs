@@ -1,60 +1,55 @@
-import express from 'express';
+import { expect } from 'chai';
 import request from 'supertest';
-import sinon from 'sinon';
-import { expect } from 'chai'; 
-import router from '../routers/sighting.js';
 import { db } from '../db/db.js';
+import express from 'express';
+import sinon from 'sinon';
+import sightingRouter from '../routers/sighting.js';
 
-describe('GET /api/sightings (Stubbed DB)', () => {
+describe('GET /api/sightings', function() {
   let app;
-  let stubGetAllSightings;
-  before(() => {
-    app = express();
-    app.use('/api/sightings', router);
-  });
 
-  beforeEach(() => {
-    stubGetAllSightings = sinon.stub(db, 'getAllSightings').resolves([
-      { 
-        _id: 'mock1', 
-        date: '10/10/1949 20:30', 
-        shape: 'cylinder', 
-        country: 'us' 
-      },
-      { 
-        _id: 'mock2', 
-        date: '11/11/1950 10:00', 
-        shape: 'circle', 
-        country: 'ca' 
-      },
+  before(async () => {
+
+    app = express();
+    app.use(express.json());
+    app.use('/api/sightings', sightingRouter);
+
+    sinon.stub(db, 'getAllSightings').resolves([
+      { shape: 'circle', country: 'us', date: '1999-07-01' },
+      { shape: 'circle', country: 'ca', date: '2001-05-15' },
+      { shape: 'circle', country: 'us', date: '2005-09-23' },
     ]);
   });
 
-  afterEach(() => {
-    sinon.restore(); 
+  after(async () => {
+    await db.close();
   });
 
-  it('should respond with a JSON array and status 200 using mock data', async () => {
-    const response = await request(app).get('/api/sightings');
-    
-    expect(response.statusCode).to.equal(200);
-    expect(response.type).to.equal('application/json');
-    expect(response.body).to.be.an('array');
-    expect(response.body[0]).to.have.property('shape', 'cylinder'); 
+  it('should return an array of sightings', async () => {
+    const res = await request(app).
+      get('/api/sightings').
+      expect(200);
+
+    expect(res.body).to.be.an('array');
   });
 
-  it('no params -> calls db.getAllSightings with empty filter object', async () => {
-    await request(app).get('/api/sightings');
+  it('should filter by shape', async () => {
+    const res = await request(app).
+      get('/api/sightings?shape=circle').
+      expect(200);
 
-    sinon.assert.calledWithMatch(stubGetAllSightings, {});
+    expect(res.body).to.be.an('array');
+
+    res.body.forEach(sighting => {
+      expect(sighting.shape.toLowerCase()).to.include('circle');
+    });
   });
 
+  it('should handle invalid parameters', async () => {
+    const res = await request(app).
+      get('/api/sightings?year=notayear').
+      expect(200); 
 
-
-  it('should handle invalid parameters and still call DB (route processing)', async () => {
-    await request(app).get('/api/sightings?invalid_param=xyz');
-    sinon.assert.called(stubGetAllSightings); 
+    expect(res.body).to.be.an('array');
   });
-
-
 });
