@@ -11,6 +11,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import sightingRouter from './routers/sighting.js';
+import statsRouter from './routers/stats.js';
 import { fileURLToPath } from 'url';
 
 const app = express();
