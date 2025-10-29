@@ -9,6 +9,7 @@ export default function SightingsList({ data }) {
         <tr>
           <th>Date</th>
           <th>City</th>
+          <th>State</th>
           <th>Country</th>
           <th>Shape</th>
           <th>Comments</th>
@@ -19,6 +20,7 @@ export default function SightingsList({ data }) {
           <tr key={item._id}>
             <td>{item.date}</td>
             <td>{item.city}</td>
+            <td>{item.state}</td>
             <td>{item.country?.toUpperCase()}</td>
             <td>{item.shape}</td>
             <td>{item.comments}...</td>

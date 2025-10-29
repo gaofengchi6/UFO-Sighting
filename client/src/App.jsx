@@ -12,19 +12,29 @@ function App() {
   useEffect(() => {
     async function loadData() {
       try {
-        const result = await fetchSightings(filters);
+        const result = await fetchSightings();
         setData(result);
       } catch (err) {
         setError(err.message);
       }
     }
     loadData();
-  }, [filters]);
+  }, []);
+
+  const handleFilterSubmit = async (newFilters) => {
+    try {
+      setError(null);
+      const result = await fetchSightings(newFilters);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
 
   return (
     <div className="app">
       <h1>UFO Sightings</h1>
-      <Filters onFilter={setFilters} />
+      <Filters onFilter={handleFilterSubmit} />
       {error && <p className="error">Error: {error}</p>}
       
       {!error && <SightingsList data={data} />}
