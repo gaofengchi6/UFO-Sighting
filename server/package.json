@@ -1,7 +1,6 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "scripts": {
     "test": "mocha --timeout 10000"
@@ -23,5 +22,9 @@
     "csv-parser": "^3.2.0",
     "express": "^5.1.0",
     "mongodb": "^6.20.0"
-  }
+  },
+  "directories": {
+    "test": "test"
+  },
+  "description": ""
 }
