@@ -14,10 +14,10 @@ describe('GET /api/sightings', () => {
     // Stub all DB functions used by the route
     stubConnect = sinon.stub(db, 'connect').resolves();
     stubSetCollection = sinon.stub(db, 'setCollection').resolves();
-    stubGetAll = sinon.stub(db, 'getAllSightings');
+    stubGetAllSightings = sinon.stub(db, 'getAllSightings');
 
     // Fake data for all tests
-    stubGetAll.resolves([
+    stubGetAllSightings.resolves([
       {
         _id: '1',
         date: '10/10/1949 20:30',
@@ -37,8 +37,14 @@ describe('GET /api/sightings', () => {
     // Restore stubs after all tests
     stubConnect.restore();
     stubSetCollection.restore();
-    stubGetAll.restore();
+    stubGetAllSightings.restore();
   });
 
-  
+  it('should respond with a JSON array', async () => {
+    const response = await request(app).get('/api/sightings');
+    expect(response.statusCode).to.equal(200);
+    expect(response.type).to.equal('application/json');
+    expect(response.body).to.be.an('array');
+    expect(response.body[0]).to.have.property('shape', 'cylinder');
+  });
 });
