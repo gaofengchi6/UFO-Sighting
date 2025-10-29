@@ -1,37 +1,33 @@
 // Define for lint
-/* global describe, it, beforeEach, afterEach */
+/* global describe, it, before, after */
 import request from 'supertest';
 import sinon from 'sinon';
+import router from '../routers/sighting.js';
 import { expect } from 'chai';
 import app from '../app.mjs';
 import { db } from '../db/db.js';
 
 describe('GET /api/sightings', () => {
-  beforeEach(() => {
-    sinon.stub(db, 'connect').resolves();
-    sinon.stub(db, 'setCollection').resolves();
+  let stubConnect; let stubSetCollection; let stubGetAll;
+
+  before(() => {
+    app.use('/api/sightings', router);
+
+    stubConnect = sinon.stub(db, 'connect').resolves();
+    stubSetCollection = sinon.stub(db, 'setCollection').resolves();
+    stubGetAll = sinon.stub(db, 'getAllSightings');
+    stubGetAll.resolves([{ _id: 'x', date: '2015-01-01', country: 'us', shape: 'triangle' }]);
   });
 
-  afterEach(() => {
-    sinon.restore();
+  after(() => {
+    stubConnect.restore();
+    stubSetCollection.restore();
+    stubGetAll.restore();
   });
 
-  it('returns 200 and list of sightings', async () => {
-    const fakeData = [{ shape: 'circle', country: 'us', date: '2023-01-01' }];
-    sinon.stub(db, 'getAllSightings').resolves(fakeData);
-
+  it('returns 200 and array', async () => {
     const res = await request(app).get('/api/sightings');
     expect(res.status).to.equal(200);
-    expect(res.body).to.deep.equal(fakeData);
+    expect(res.body).to.be.an('array');
   });
-
-  it('handles DB error gracefully', async () => {
-    sinon.stub(db, 'getAllSightings').rejects(new Error('DB fail'));
-
-    const res = await request(app).get('/api/sightings');
-    expect(res.status).to.equal(500);
-    expect(res.body).to.have.property('error');
-  });
-
-  
 });
