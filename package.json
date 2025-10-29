@@ -6,7 +6,7 @@
   "scripts": {
     "build": "cd client && npm install && npm run build && cd ../server && npm install",
     "start": "cd server && node bin/www",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha \"test/**/*.test.mjs\" --timeout 10000"
   },
   "author": "Fengchi Gao, Alexander Roxas",
   "license": "ISC"
