@@ -25,9 +25,12 @@ describe('GET /api/sightings', () => {
     stubGetAll.restore();
   });
 
-  it('returns 200 and array', async () => {
+  it('should respond 200 and array', async () => {
     const res = await request(app).get('/api/sightings');
     expect(res.status).to.equal(200);
+  });
+  it('should respond a json array', async () => {
+    const res = await request(app).get('/api/sightings');
     expect(res.body).to.be.an('array');
   });
 });
