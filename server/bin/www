@@ -1,0 +1,37 @@
+#!/usr/bin/env node
+import app from '../app.mjs'
+import {db} from '../db/db.js';
+const port = process.env.PORT || 3000;
+
+try {
+  await db.connect('ufo');
+  await db.setCollection('sightings');
+} catch (e) {
+  console.error('could not connect');
+  console.dir(e);
+  process.exit();
+}
+const server = app.listen(port, () => {
+  console.log(`Server listening on http://localhost:${port}!`);
+});
+
+
+process.on('SIGTERM', () => {
+  console.log('SIGTERM signal received: closing HTTP server')
+  server.close(() => {
+    if (db) {
+      db.close();
+    }
+    console.log('HTTP server closed')
+  })
+});
+
+process.on('SIGINT', () => {
+  console.log('SIGINT signal received: closing HTTP server')
+  server.close(() => {
+    if (db) {
+      db.close();
+    }
+    console.log('HTTP server closed')
+  })
+});
