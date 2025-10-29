@@ -68,11 +68,9 @@ build-frontend:
 test-api:
   stage: test
   before_script:
-    - echo "ATLAS_URI=$ATLAS_URI" > .env
+    - echo "ATLAS_URI=$ATLAS_URI" > server/.env
+    - cat server/.env
   script:
     - cd server && npm test
-  only:
-    refs:
-      - main
-      - staging
+
   allow_failure: false
