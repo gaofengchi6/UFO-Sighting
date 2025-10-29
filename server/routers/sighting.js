@@ -1,7 +1,31 @@
+/**
+ * @file Express router handling the `/api/sightings` endpoint.
+ * Connects to the MongoDB database, applies query filters for year, shape,
+ * and country, and returns matching UFO sighting reports as JSON.
+ *
+ * @module routers/sighting
+ */
 import express from 'express';
 import { db } from '../db/db.js';
+
 const router = express.Router();
 
+/**
+ * GET /api/sightings
+ *
+ * Fetch all UFO sighting records matching optional filters:
+ * - `year`: filters by year substring in the `date` field
+ * - `shape`: case-insensitive shape match
+ * - `country`: case-insensitive country code match
+ *
+ * @name GetSightings
+ * @route {GET} /api/sightings
+ * @queryparam {string} [year] - Year filter, e.g. `?year=2015`
+ * @queryparam {string} [shape] - UFO shape filter, e.g. `?shape=triangle`
+ * @queryparam {string} [country] - Country filter, e.g. `?country=us`
+ * @returns {Sighting[]} 200 - Array of UFO sightings
+ * @returns {{ error: string }} 500 - Error message if query fails
+ */
 router.get('/', async (req, res) => {
   try{
     await db.connect('ufo');

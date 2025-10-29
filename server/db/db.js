@@ -1,4 +1,3 @@
-
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 process.loadEnvFile();

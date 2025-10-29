@@ -1,3 +1,11 @@
+/**
+ * @file Data seeding script that imports UFO sighting records from a CSV file
+ * into the MongoDB collection defined in the environment configuration.
+ *
+ * Usage: Run directly with Node to populate your database.
+ *
+ * @module utils/importUFOData
+ */
 import {db} from '../db/db.js';
 import fs from 'fs';
 import process from 'process';
@@ -8,6 +16,14 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 process.loadEnvFile();
 
+/**
+ * Imports the complete UFO dataset from a CSV file into MongoDB.
+ * Reads `DB_NAME` from the environment and inserts parsed records into the `sightings` collection.
+ *
+ * @async
+ * @function importUFOData
+ * @returns {Promise<void>} Resolves once import completes and DB connection is closed.
+ */
 async function importUFOData() {
   const dbName = process.env.DB_NAME;
   const collectionName = 'sightings';

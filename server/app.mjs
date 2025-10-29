@@ -1,3 +1,12 @@
+/**
+ * @file Express application entry point.
+ * Mounts static client assets (if present) and API routers.
+ * Exports a configured Express application instance for use by a server launcher 
+ * (e.g., bin/www) or tests.
+ *
+ * @module app
+ */
+
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -11,11 +20,29 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
 const distExists = fs.existsSync(clientDistPath);
+
+/**
+ * Serve static client assets if a build exists.
+ */
 if (distExists) {
   app.use(express.static(clientDistPath));
 }
 
+/**
+ * API: Sightings endpoints.
+ *
+ * Base path: /api/sightings
+ * - GET /api/sightings
+ */
 app.use('/api/sightings', sightingRouter);
+
+/**
+ * API: Stats endpoints (Phase 1 stubs).
+ *
+ * Base path: /api/stats
+ * - GET /api/stats/region-count
+ * - GET /api/stats/shape-distribution
+ */
 app.use('/api/stats', statsRouter);
 
 if (distExists) {

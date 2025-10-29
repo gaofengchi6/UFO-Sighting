@@ -70,7 +70,7 @@ test-api:
   script:
     - cd server && npm test
   only:
-  refs:
-    - main
-    - staging
+    refs:
+      - main
+      - staging
   allow_failure: false
