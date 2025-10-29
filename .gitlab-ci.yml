@@ -67,6 +67,8 @@ build-frontend:
 # test api
 test-api:
   stage: test
+  before_script:
+    - echo "ATLAS_URI=$ATLAS_URI" > .env
   script:
     - cd server && npm test
   only:
