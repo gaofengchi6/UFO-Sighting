@@ -63,3 +63,14 @@ build-frontend:
     when: on_success
     paths:
       - client/build
+
+# test api
+test-api:
+  stage: test
+  script:
+    - cd server && npm test
+  only:
+  refs:
+    - main
+    - staging
+  allow_failure: false
