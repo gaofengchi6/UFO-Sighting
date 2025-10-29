@@ -10,7 +10,7 @@ describe('GET /api/sightings', () => {
   let app;
   let stubConnect; let stubSetCollection; let stubGetAllSightings;
 
-  before(() => {
+  beforeEach(() => {
     // Stub all DB functions used by the route
     stubConnect = sinon.stub(db, 'connect').resolves();
     stubSetCollection = sinon.stub(db, 'setCollection').resolves();
@@ -33,7 +33,7 @@ describe('GET /api/sightings', () => {
     app.use('/api/sightings', router);
   });
 
-  after(() => {
+  afterEach(() => {
     // Restore stubs after all tests
     stubConnect.restore();
     stubSetCollection.restore();
@@ -46,5 +46,17 @@ describe('GET /api/sightings', () => {
     expect(response.type).to.equal('application/json');
     expect(response.body).to.be.an('array');
     expect(response.body[0]).to.have.property('shape', 'cylinder');
+  });
+
+  it('should call db.getAllSightings with empty filter when no query params', async () => {
+    await request(app).get('/api/sightings');
+    sinon.assert.calledWithMatch(stubGetAllSightings, {});
+  });
+
+  it('should handle db.getAllSightings throwing an error', async () => {
+    stubGetAllSightings.rejects(new Error('DB error'));
+    const response = await request(app).get('/api/sightings');
+    expect(response.statusCode).to.equal(500);
+    expect(response.body).to.have.property('error', 'Failed to fetch sightings');
   });
 });
