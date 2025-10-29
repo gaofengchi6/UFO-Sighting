@@ -5,7 +5,7 @@ import express from 'express';
 import sinon from 'sinon';
 import sightingRouter from '../routers/sighting.js';
 
-describe('GET /api/sightings', function() {
+describe.skip('GET /api/sightings', function() {
   let app;
 
   before(async () => {

@@ -67,9 +67,7 @@ build-frontend:
 # test api
 test-api:
   stage: test
-  before_script:
-    - cd server && npm install && echo "ATLAS_URI=$ATLAS_URI" > .env
   script:
-    - npm test
+    - cd server && npm install && npm test
 
   allow_failure: false
