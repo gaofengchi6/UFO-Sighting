@@ -70,6 +70,6 @@ test-api:
   before_script:
     - cd server && npm install && echo "ATLAS_URI=$ATLAS_URI" > .env
   script:
-    - cd server && npm test
+    - npm test
 
   allow_failure: false
