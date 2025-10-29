@@ -16,6 +16,7 @@ if (distExists) {
 }
 
 app.use('/api/sightings', sightingRouter);
+app.use('/api/stats', statsRouter);
 
 if (distExists) {
   app.get(/.*/, (req, res) => {

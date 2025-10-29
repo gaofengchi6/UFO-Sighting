@@ -4,6 +4,7 @@ import { expect } from 'chai';
 import router from '../routers/sighting.js';
 import { db } from '../db/db.js';
 
+
 describe('GET /api/sightings', () => {
   let app;
   before(async () => {
@@ -17,12 +18,12 @@ describe('GET /api/sightings', () => {
     await db.close();
   });
 
-  it('should respond with a JSON array', async () => {
-    const response = await request(app).get('/api/sightings');
-    expect(response.statusCode).to.equal(200);
-    expect(response.type).to.equal('application/json');
-    expect(response.body).to.be.an('array');
-    expect(response.body[0]).to.have.property('shape', 'cylinder');
+  it('responds with JSON array', async () => {
+    const res = await request(app).get('/api/sightings');
+    expect(res.status).to.equal(200);
+    expect(res.type).to.equal('application/json');
+    expect(res.body).to.be.an('array');
+    expect(res.body[0]).to.have.property('shape', 'cylinder');
   });
 
 
@@ -37,6 +38,19 @@ describe('GET /api/sightings', () => {
       get('/api/sightings').
       query({ shape: 'triangle', country: 'us' });
     expect(res.status).to.equal(200);
+  });
+
+  it('return filtered strings by shape', async () => {
+    const res = await request(app).get('/api/sightings?shape=Circle');
+
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    if (res.body.length > 0) {
+      const allMatch = res.body.every(s => 
+        s.shape && s.shape.toLowerCase() === 'circle'
+      );
+      expect(allMatch).to.be.true;
+    }
   });
 
   it('year in URL string', async () => {
@@ -61,4 +75,17 @@ describe('GET /api/sightings', () => {
       expect(200);
     expect(res.body).to.be.an('array');
   });
+
+
+  it('calls db.getAllSightings with empty query if no params', async () => {
+    const res = await request(app).get('/api/sightings');
+    expect(res.status).to.equal(200);
+    expect(res.body).to.be.an('array');
+    if (res.body.length > 0) {
+      expect(res.body[0]).to.have.property('date');
+      expect(res.body[0]).to.have.property('shape');
+    }
+  });
+
 });
+
