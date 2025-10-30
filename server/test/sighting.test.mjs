@@ -11,8 +11,6 @@ describe('GET /api/sightings', () => {
   let app;
   let stubGetAllSightings;
   beforeEach(() => {
-    sinon.stub(db, 'connect').resolves();
-    sinon.stub(db, 'setCollection').resolves();
     stubGetAllSightings = sinon.stub(db, 'getAllSightings').resolves([
       {
         _id: '1',
