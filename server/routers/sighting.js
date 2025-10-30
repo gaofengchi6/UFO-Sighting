@@ -28,9 +28,6 @@ const router = express.Router();
  */
 router.get('/', async (req, res) => {
   try{
-    await db.connect('ufo');
-    await db.setCollection('sightings');
-
     // Optional query params for { year, shape, country }
     const { year, shape, country } = req.query;
     const query = {};
