@@ -1,55 +1,54 @@
-import { expect } from 'chai';
-import request from 'supertest';
-import { db } from '../db/db.js';
 import express from 'express';
+import request from 'supertest';
 import sinon from 'sinon';
-import sightingRouter from '../routers/sighting.js';
+import { expect } from 'chai';
 
-describe.skip('GET /api/sightings', function() {
+import router from '../routers/sighting.js';
+import { db } from '../db/db.js';
+
+
+describe('GET /api/sightings', () => {
   let app;
-
-  before(async () => {
+  let stubGetAllSightings;
+  beforeEach(() => {
+    sinon.stub(db, 'connect').resolves();
+    sinon.stub(db, 'setCollection').resolves();
+    stubGetAllSightings = sinon.stub(db, 'getAllSightings').resolves([
+      {
+        _id: '1',
+        date: '10/10/1949 20:30',
+        city: 'san marcos',
+        country: 'us',
+        shape: 'cylinder',
+        comments: 'test comment',
+      },
+    ]);
 
     app = express();
-    app.use(express.json());
-    app.use('/api/sightings', sightingRouter);
-
-    sinon.stub(db, 'getAllSightings').resolves([
-      { shape: 'circle', country: 'us', date: '1999-07-01' },
-      { shape: 'circle', country: 'ca', date: '2001-05-15' },
-      { shape: 'circle', country: 'us', date: '2005-09-23' },
-    ]);
+    app.use('/api/sightings', router);
   });
 
-  after(async () => {
-    await db.close();
+  afterEach(() => {
+    sinon.restore();
   });
 
-  it('should return an array of sightings', async () => {
-    const res = await request(app).
-      get('/api/sightings').
-      expect(200);
-
+  it('responds with JSON array', async () => {
+    const res = await request(app).get('/api/sightings');
+    expect(res.status).to.equal(200);
+    expect(res.type).to.equal('application/json');
     expect(res.body).to.be.an('array');
+    expect(res.body[0]).to.have.property('shape', 'cylinder');
   });
 
-  it('should filter by shape', async () => {
-    const res = await request(app).
-      get('/api/sightings?shape=circle').
-      expect(200);
-
-    expect(res.body).to.be.an('array');
-
-    res.body.forEach(sighting => {
-      expect(sighting.shape.toLowerCase()).to.include('circle');
-    });
+  it('calls db.getAllSightings with empty query if no params', async () => {
+    await request(app).get('/api/sightings');
+    sinon.assert.calledWithMatch(stubGetAllSightings, {});
   });
 
-  it('should handle invalid parameters', async () => {
-    const res = await request(app).
-      get('/api/sightings?year=notayear').
-      expect(200); 
-
-    expect(res.body).to.be.an('array');
+  it('handles DB error gracefully', async () => {
+    stubGetAllSightings.rejects(new Error('DB error'));
+    const res = await request(app).get('/api/sightings');
+    expect(res.status).to.equal(500);
+    expect(res.body).to.have.property('error', 'Failed to fetch sightings');
   });
 });
