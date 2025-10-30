@@ -51,4 +51,9 @@ describe('GET /api/sightings', () => {
     expect(res.status).to.equal(500);
     expect(res.body).to.have.property('error', 'Failed to fetch sightings');
   });
+
+  /*TODOs: 
+  * add test for if query, returns proper status code
+  * add test for if query param is bad, returns proper status code
+  */
 });
