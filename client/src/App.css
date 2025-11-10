@@ -1,105 +1,15 @@
-/* ====== Base Layout ====== */
-body {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  background-color: #f5f6fa;
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  color: #222;
-  display: flex;
-  justify-content: center;
 }
 
-
-.app {
-  max-width: 900px;
-  margin: 2rem auto;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  padding: 2rem;
-}
-
-/* ====== Heading ====== */
-h1 {
+.App {
+  font-family: sans-serif;
   text-align: center;
-  font-size: 1.8rem;
-  color: #1e272e;
-  margin-bottom: 1.5rem;
+  height: 100%;
 }
 
-/* ====== Filters Form ====== */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-  margin-bottom: 1.5rem;
-}
-
-.filters input {
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  transition: border-color 0.2s ease-in-out;
-}
-
-.filters input:focus {
-  outline: none;
-  border-color: #4b7bec;
-}
-
-.filters button {
-  padding: 0.6rem 1.2rem;
-  border: none;
-  background-color: #4b7bec;
-  color: white;
-  border-radius: 8px;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background-color 0.25s;
-}
-
-.filters button:hover {
-  background-color: #3867d6;
-}
-
-/* ====== Table ====== */
-.sightings-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.sightings-table th,
-.sightings-table td {
-  padding: 0.75rem;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-.sightings-table th {
-  background-color: #f1f2f6;
-  font-weight: 600;
-  color: #2f3640;
-}
-
-.sightings-table tr:hover {
-  background-color: #f7f9fb;
-}
-
-.sightings-table td {
-  font-size: 0.95rem;
-  color: #353b48;
-}
-
-/* ====== Status Messages ====== */
-.error {
-  color: #d63031;
-  text-align: center;
-  margin-top: 1rem;
-}
-
-p {
-  text-align: center;
-  color: #636e72;
+#root {
+  height: 100vh;
 }

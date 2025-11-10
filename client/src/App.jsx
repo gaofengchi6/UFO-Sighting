@@ -1,44 +1,16 @@
+import SightingsMap from './components/SightingsMap';
 import './App.css';
-import { useEffect, useState } from 'react';
-import { fetchSightings } from './api_helper';
-import Filters from './components/Filters';
-import SightingsList from './components/SightingsList';
 
 function App() {
-  const [data, setData] = useState([]);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const result = await fetchSightings();
-        setData(result);
-      } catch (err) {
-        setError(err.message);
-      }
-    }
-    loadData();
-  }, []);
-
-  const handleFilterSubmit = async (newFilters) => {
-    try {
-      setError(null);
-      const result = await fetchSightings(newFilters);
-      setData(result);
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+  const sightings = [
+    { id: 1, lat: 45.5017, lng: -73.5673, name: 'Montreal', type: 'Bird', date: '2024-01-15' },
+    { id: 2, lat: 45.508, lng: -73.55, name: 'Plateau', type: 'Mammal' },
+  ];
 
   return (
-    <div className="app">
-      <h1>UFO Sightings</h1>
-      <Filters onFilter={handleFilterSubmit} />
-      {error && <p className="error">Error: {error}</p>}
-      
-      {!error && <SightingsList data={data} />}
+    <div className="App">
+      <SightingsMap sightings={sightings} />
     </div>
   );
 }
-
 export default App;
