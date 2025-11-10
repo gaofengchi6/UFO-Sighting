@@ -96,7 +96,7 @@ class DB {
         country: 1,
         shape: 1,
         durationSeconds: 1,
-        durationHoursOrMin: 1,
+        durationHM: 1,
         comments: 1,
         datePosted: 1,
         location: 1
@@ -154,7 +154,7 @@ class DB {
         year: { 
           $substr: [
             '$date', 
-            { $subtract: [{ $strLenBytes: '$date' }, 13] }, 
+            6,
             4 
           ]
         }
@@ -191,8 +191,8 @@ class DB {
             year: { 
               $substr: [
                 '$date', 
-                { $subtract: [{ $strLenBytes: '$date' }, 13] }, 
-                4 
+                6,
+                4
               ]
             }
           }

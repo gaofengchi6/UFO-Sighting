@@ -7,6 +7,7 @@
  */
 import express from 'express';
 import { db } from '../db/db.js';
+import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
 
 const router = express.Router();
 
@@ -29,48 +30,8 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try{
     // Optional query params for { year, shape, country }
-    const { year, 
-      shape, 
-      country, 
-      state, 
-      page = 1, 
-      limit = 50, 
-      yearStart, 
-      yearEnd 
-    } = req.query;
-    const query = {};
-
-    // Case-insensitive filtering
-    // Code from: 
-    // https://stackoverflow.com/questions/7101703/how-do-i-make-case-insensitive-queries-on-mongodb
-    if (shape) {
-      query.shape = { $regex: new RegExp(`^${shape}$`, 'i') };
-    }
-
-    if (country) {
-      query.country = { $regex: new RegExp(`^${country}$`, 'i') };
-    }
-
-    if (state) {
-      query.state = { $regex: new RegExp(state, 'i') };
-    }
-
-    if (yearStart || yearEnd) {
-      query.date = {};
-      if (yearStart) {
-        query.date.$regex = new RegExp(`${yearStart}`);
-      }
-      if (yearEnd) {
-        if (!query.date.$regex) {
-          query.date.$regex = new RegExp(`${yearEnd}`);
-        } else {
-          query.date.$regex = new RegExp(`(${yearStart}|${yearEnd})`);
-        }
-      }
-    } else if (year) {
-      // Single year filter
-      query.date = { $regex: new RegExp(`${year}`) };
-    }
+    const query = buildSightingsQuery(req.query);
+    const { page = 1, limit = 50 } = req.query;
     const skip = (page - 1) * limit;
     const [data, total] = await Promise.all([
       db.getSightingsPaginated(query, skip, parseInt(limit)),
@@ -94,28 +55,7 @@ router.get('/', async (req, res) => {
 
 router.get('/geojson', async (req, res) => {
   try {
-    const { year, shape, country, state, yearStart, yearEnd } = req.query;
-    const query = {};
-
-    if (shape) query.shape = { $regex: new RegExp(shape, 'i') };
-    if (country) query.country = { $regex: new RegExp(`^${country}$`, 'i')};
-    if (state) query.state = { $regex: new RegExp(state, 'i') };
-
-    // Year filtering
-    if (yearStart || yearEnd) {
-      query.date = {};
-      if (yearStart) query.date.$regex = new RegExp(`${yearStart}`);
-      if (yearEnd) {
-        if (!query.date.$regex) {
-          query.date.$regex = new RegExp(`${yearEnd}`);
-        } else {
-          query.date.$regex = new RegExp(`(${yearStart}|${yearEnd})`);
-        }
-      }
-    } else if (year) {
-      query.date = { $regex: new RegExp(`${year}`) };
-    }
-
+    const query = buildSightingsQuery(req.query);
     const sightings = await db.getSightingsForGeoJSON(query);
 
     const geoJSON = {
