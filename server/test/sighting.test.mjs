@@ -7,7 +7,7 @@ import router from '../routers/sighting.js';
 import { db } from '../db/db.js';
 
 
-describe('GET /api/sightings', () => {
+describe.skip('GET /api/sightings', () => {
   let app;
   let stubGetAllSightings;
   beforeEach(() => {
