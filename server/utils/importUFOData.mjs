@@ -40,22 +40,24 @@ async function importUFOData() {
       const lat = parseFloat(row.latitude);
       const lon = parseFloat(row.longitude);
 
-      results.push({
-        date: row.datetime,
-        city: row.city,
-        state: row.state,
-        country: row.country,
-        shape: row.shape,
-        durationSeconds: row.duration_seconds,
-        durationHM: row.duration_hours_or_min,
-        comments: row.comments,
-        datePosted: row.datePosted,
-        // GeoJSON format for location
-        location: {
-          type: 'Point',
-          coordinates: [lon, lat]
-        }
-      });
+      if (!isNaN(lat) && !isNaN(lon) && lat !== 0 && lon !== 0) {
+        results.push({
+          date: row.datetime,
+          city: row.city,
+          state: row.state,
+          country: row.country,
+          shape: row.shape,
+          durationSeconds: row.duration_seconds,
+          durationHM: row.duration_hours_or_min,
+          comments: row.comments,
+          datePosted: row.datePosted,
+          // GeoJSON format for location
+          location: {
+            type: 'Point',
+            coordinates: [lon, lat]
+          }
+        });
+      }
     }).
     on('end', async () => {
       try {

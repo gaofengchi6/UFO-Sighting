@@ -5,6 +5,8 @@
  * @module routers/stats
  */
 import express from 'express';
+import { db } from '../db/db.js';
+import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
 const router = express.Router();
 
 /**
@@ -15,15 +17,21 @@ const router = express.Router();
  *
  * @name GetRegionCount
  * @route {GET} /api/stats/region-count
- * @queryparam {string} [year_start] - Inclusive start year.
- * @queryparam {string} [year_end] - Inclusive end year.
- * @returns {{ error: string }} 501
+ * @queryparam {string} [yearStart] - Inclusive start year.
+ * @queryparam {string} [yearEnd] - Inclusive end year.
  */
 router.get('/region-count', async (req, res) => {
-  // Has optional query params: year_start and year_end
-
-  res.status(501).json({ error: 'Not Implemented' });
+  try {
+    const query = buildSightingsQuery(req.query);
+    const groupBy = req.query.groupBy || 'country';
+    const stats = await db.getRegionStats(query, groupBy);
+    res.status(200).json(stats);
+  } catch (error) {
+    console.error('Error fetching region stats:', error);
+    res.status(500).json({ error: 'Failed to fetch region statistics' });
+  }
 });
+    
 
 /**
  * GET /api/stats/shape-distribution
@@ -34,11 +42,50 @@ router.get('/region-count', async (req, res) => {
  * @name GetShapeDistribution
  * @route {GET} /api/stats/shape-distribution
  * @queryparam {string} [country] - Two-letter country code.
- * @returns {{ error: string, }} 501
  */
 router.get('/shape-distribution', async (req, res) => {
-  // Has optional query params: country
-  res.status(501).json({ error: 'Not Implemented' });
+  try {
+    const query = buildSightingsQuery(req.query);
+    const stats = await db.getShapeDistribution(query);
+    res.status(200).json(stats);
+  } catch (error) {
+    console.error('Error fetching shape distribution:', error);
+    res.status(500).json({ error: 'Failed to fetch shape distribution' });
+  }
+});
+
+/**
+ * GET /api/stats/yearly-trends
+ * 
+ * Returns sightings count per year
+ * @name GetYearlyTrends
+ * @route {GET} /api/stats/yearly-trends
+ * @returns Yearly trends data.
+ */
+router.get('/yearly-trends', async (req, res) => {
+  try {
+    const query = buildSightingsQuery(req.query);
+    const trends = await db.getYearlyTrends(query);
+    res.status(200).json(trends);
+  } catch (error) {
+    console.error('Error fetching yearly trends:', error);
+    res.status(500).json({ error: 'Failed to fetch yearly trends' });
+  }
+});
+
+/**
+ * GET /api/stats/summary
+ * Returns overall statistics summary
+ */
+router.get('/summary', async (req, res) => {
+  try {
+    const query = buildSightingsQuery(req.query);
+    const summary = await db.getSummaryStats(query);
+    res.status(200).json(summary);
+  } catch (error) {
+    console.error('Error fetching summary stats:', error);
+    res.status(500).json({ error: 'Failed to fetch summary statistics' });
+  }
 });
 
 export default router;
