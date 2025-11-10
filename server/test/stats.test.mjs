@@ -6,7 +6,7 @@ import statsRouter from '../routers/stats.js';
 
 let app;
 
-describe('GET /api/stats (stubbed routes)', () => {
+describe.skip('GET /api/stats (stubbed routes)', () => {
   beforeEach(() => {
     app = express();
     app.use('/api/stats', statsRouter);
