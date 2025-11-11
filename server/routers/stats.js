@@ -10,22 +10,86 @@ import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
 const router = express.Router();
 
 /**
- * GET /api/stats/region-count
- *
- * Returns total sightings per country or state, optionally filtered by year range,
- * shape, or region.
- * Response format: Array of objects with `_id` (region name) and `count` (number of sightings).
- *
- * @name GetRegionCount
- * @route {GET} /api/stats/region-count
- * @queryparam {string} [yearStart] - Inclusive start year.
- * @queryparam {string} [yearEnd] - Inclusive end year.
- * @queryparam {string} [year] - Single year filter.
- * @queryparam {string} [shape] - Filter by UFO shape.
- * @queryparam {string} [country] - Filter by country code.
- * @queryparam {string} [state] - Filter by state.
- * @queryparam {string} [groupBy] - Group by 'country' or 'state'. Defaults to 'country'.
- * @returns {Array<{_id: string, count: number}>} Array of region statistics.
+ * @swagger
+ * /api/stats/region-count:
+ *   get:
+ *     summary: Get sightings count by region
+ *     description: Returns total sightings per country or state, optionally filtered
+ *       by year range, shape, or region
+ *     tags:
+ *       - Statistics
+ *     parameters:
+ *       - in: query
+ *         name: groupBy
+ *         schema:
+ *           type: string
+ *           enum: [country, state]
+ *           default: country
+ *         description: Group by country or state
+ *         example: "country"
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: string
+ *         description: Single year filter
+ *         example: "2015"
+ *       - in: query
+ *         name: yearStart
+ *         schema:
+ *           type: string
+ *         description: Inclusive start year for range filter
+ *         example: "2000"
+ *       - in: query
+ *         name: yearEnd
+ *         schema:
+ *           type: string
+ *         description: Inclusive end year for range filter
+ *         example: "2020"
+ *       - in: query
+ *         name: shape
+ *         schema:
+ *           type: string
+ *         description: Filter by UFO shape
+ *         example: "triangle"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Filter by country code
+ *         example: "us"
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: Filter by state
+ *         example: "ca"
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved region statistics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   _id:
+ *                     type: string
+ *                     description: Region name (country or state code)
+ *                     example: "us"
+ *                   count:
+ *                     type: integer
+ *                     description: Number of sightings in this region
+ *                     example: 1234
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.get('/region-count', async (req, res) => {
   try {
