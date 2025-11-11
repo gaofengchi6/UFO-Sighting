@@ -49,6 +49,14 @@ lint-client:
     - cd client && npx eslint .
   allow_failure: false
 
+# check bundle size
+bundlesize-check:
+  stage: build
+  script:
+    - cd client
+    - npm run build
+    - npm run bundlesize
+
 build-frontend:
   stage: build
   script:
