@@ -1,6 +1,8 @@
 /**
  * @file Express router for statistics endpoints under `/api/stats`.
  * Provides endpoints for analytics and statistics data.
+ * Swagger documentation is done with the help of AI and Swagger Documentation.
+ * https://dev.to/kabartolo/how-to-document-an-express-api-with-swagger-ui-and-jsdoc-50do
  *
  * @module routers/stats
  */
