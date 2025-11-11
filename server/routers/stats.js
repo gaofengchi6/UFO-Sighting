@@ -263,25 +263,114 @@ router.get('/yearly-trends', async (req, res) => {
 });
 
 /**
- * GET /api/stats/summary
- *
- * Returns overall statistics summary including total sightings, top shape, peak year,
- * and top countries.
- * Response format: Object with nested arrays containing statistics.
- *
- * @name GetSummaryStats
- * @route {GET} /api/stats/summary
- * @queryparam {string} [year] - Single year filter.
- * @queryparam {string} [yearStart] - Inclusive start year.
- * @queryparam {string} [yearEnd] - Inclusive end year.
- * @queryparam {string} [shape] - Filter by UFO shape.
- * @queryparam {string} [country] - Filter by country code.
- * @queryparam {string} [state] - Filter by state.
- * @returns {Object} Summary statistics object with:
- *   - totalSightings: Array with one object containing `count`
- *   - topShape: Array with one object containing `_id` (shape) and `count`
- *   - peakYear: Array with one object containing `_id` (year) and `count`
- *   - byCountry: Array of top 10 countries with `_id` (country) and `count`
+ * @swagger
+ * /api/stats/summary:
+ *   get:
+ *     summary: Get summary statistics
+ *     description: Returns overall statistics summary including total sightings,
+ *       top shape, peak year, and top countries
+ *     tags:
+ *       - Statistics
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: string
+ *         description: Single year filter
+ *         example: "2015"
+ *       - in: query
+ *         name: yearStart
+ *         schema:
+ *           type: string
+ *         description: Inclusive start year for range filter
+ *         example: "2000"
+ *       - in: query
+ *         name: yearEnd
+ *         schema:
+ *           type: string
+ *         description: Inclusive end year for range filter
+ *         example: "2020"
+ *       - in: query
+ *         name: shape
+ *         schema:
+ *           type: string
+ *         description: Filter by UFO shape
+ *         example: "triangle"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Filter by country code
+ *         example: "us"
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: Filter by state
+ *         example: "ca"
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved summary statistics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 totalSightings:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       count:
+ *                         type: integer
+ *                         description: Total number of sightings
+ *                   example: [{"count": 80332}]
+ *                 topShape:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       _id:
+ *                         type: string
+ *                         description: Top UFO shape name
+ *                       count:
+ *                         type: integer
+ *                         description: Number of sightings with this shape
+ *                   example: [{"_id": "light", "count": 15672}]
+ *                 peakYear:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       _id:
+ *                         type: string
+ *                         description: Year with most sightings
+ *                       count:
+ *                         type: integer
+ *                         description: Number of sightings in this year
+ *                   example: [{"_id": "2014", "count": 5647}]
+ *                 byCountry:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       _id:
+ *                         type: string
+ *                         description: Country code
+ *                       count:
+ *                         type: integer
+ *                         description: Number of sightings in this country
+ *                   description: Top 10 countries by sighting count
+ *                   example: [{"_id": "us", "count": 65171}]
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.get('/summary', async (req, res) => {
   try {
