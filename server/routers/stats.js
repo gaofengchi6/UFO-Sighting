@@ -105,20 +105,72 @@ router.get('/region-count', async (req, res) => {
     
 
 /**
- * GET /api/stats/shape-distribution
- *
- * Returns a breakdown of sightings by UFO shape, optionally filtered by year, country, or state.
- * Response format: Array of objects with `_id` (shape name) and `count` (number of sightings).
- * Limited to top 20 shapes by count.
- *
- * @name GetShapeDistribution
- * @route {GET} /api/stats/shape-distribution
- * @queryparam {string} [year] - Single year filter.
- * @queryparam {string} [yearStart] - Inclusive start year.
- * @queryparam {string} [yearEnd] - Inclusive end year.
- * @queryparam {string} [country] - Filter by country code.
- * @queryparam {string} [state] - Filter by state.
- * @returns {Array<{_id: string, count: number}>} Array of shape distribution statistics.
+ * @swagger
+ * /api/stats/shape-distribution:
+ *   get:
+ *     summary: Get sightings distribution by shape
+ *     description: Returns a breakdown of sightings by UFO shape, optionally filtered
+ *       by year, country, or state. Limited to top 20 shapes by count.
+ *     tags:
+ *       - Statistics
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: string
+ *         description: Single year filter
+ *         example: "2015"
+ *       - in: query
+ *         name: yearStart
+ *         schema:
+ *           type: string
+ *         description: Inclusive start year for range filter
+ *         example: "2000"
+ *       - in: query
+ *         name: yearEnd
+ *         schema:
+ *           type: string
+ *         description: Inclusive end year for range filter
+ *         example: "2020"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Filter by country code
+ *         example: "us"
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: Filter by state
+ *         example: "ca"
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved shape distribution statistics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   _id:
+ *                     type: string
+ *                     description: UFO shape name
+ *                     example: "triangle"
+ *                   count:
+ *                     type: integer
+ *                     description: Number of sightings with this shape
+ *                     example: 456
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.get('/shape-distribution', async (req, res) => {
   try {
