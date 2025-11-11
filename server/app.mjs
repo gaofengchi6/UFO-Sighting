@@ -22,6 +22,26 @@ const __dirname = path.dirname(__filename);
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
 const distExists = fs.existsSync(clientDistPath);
 
+// Swagger
+const swaggerJSDoc = require('swagger-jsdoc');
+
+const swaggerDefinition = {
+  openapi: '3.0.0',
+  info: {
+    title: 'Express API for JSONPlaceholder',
+    version: '1.0.0',
+  },
+};
+
+const options = {
+  swaggerDefinition,
+  // Paths to files containing OpenAPI definitions
+  apis: ['.server/routers/*.js'],
+};
+
+const swaggerSpec = swaggerJSDoc(options);
+const swaggerUi = require('swagger-ui-express');
+
 /**
  * Serve static client assets if a build exists.
  */
@@ -38,13 +58,15 @@ if (distExists) {
 app.use('/api/sightings', sightingRouter);
 
 /**
- * API: Stats endpoints (Phase 1 stubs).
+ * API: Stats endpoints.
  *
  * Base path: /api/stats
  * - GET /api/stats/region-count
  * - GET /api/stats/shape-distribution
  */
 app.use('/api/stats', statsRouter);
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 if (distExists) {
   app.get(/.*/, (req, res) => {
