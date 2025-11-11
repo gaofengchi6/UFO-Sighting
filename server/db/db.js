@@ -8,18 +8,19 @@ let instance = null;
 
 class DB {
   constructor() {
-    //instance is the singleton, defined in outer scope
     if (!instance) {
       instance = this;
       this.mongoClient = null;
       this.db = null;
       this.collection = null;
+      this.isTestMode = process.env.NODE_ENV === 'test';
     }
     return instance;
   }
-  //Only connect to database if not already connected
+
+  // Only connect to database if not already connected and not in test mode
   async connect(dbName) {
-    if (instance.db){
+    if (instance.db || this.isTestMode) {
       return;
     }
     this.mongoClient = new MongoClient(dbUrl, {
@@ -36,48 +37,72 @@ class DB {
     // eslint-disable-next-line no-console
     console.log('Successfully connected to MongoDB database ' + dbName);
   }
+
+  // Mock database methods for testing
+  setMockDatabase(mockDb) {
+    if (this.isTestMode) {
+      this.mockDb = mockDb;
+    }
+  }
+
   //set the collection desired
   async setCollection(collectionName) {
-    instance.collection = await instance.db.collection(collectionName);
+    if (this.isTestMode && this.mockDb) {
+      instance.collection = this.mockDb.collection(collectionName);
+    } else if (instance.db) {
+      instance.collection = await instance.db.collection(collectionName);
+    } else {
+      throw new Error('Database not connected');
+    }
   }
   //close the connection when gracefully shutting down
   async close() {
-    await instance.mongoClient.close();
+    if (this.isTestMode) {
+      this.db = null;
+      this.collection = null;
+      this.mockDb = null;
+      return;
+    }
+    
+    if (instance.mongoClient) {
+      await instance.mongoClient.close();
+    }
     this.db = null;
     this.collection = null;
   }
-  //your additional queries here
-  async getAllSightings(filter = {}) {
+
+  // Helper method to get the current collection
+  _getCollection() {
+    if (this.isTestMode && this.mockDb && this.collection) {
+      return this.collection;
+    }
     if (!this.collection) {
       throw new Error('Collection not set.');
     }
-
+    return this.collection;
+  }
+  async getAllSightings(filter = {}) {
+    const collection = this._getCollection();
     if (typeof filter !== 'object' || Array.isArray(filter)) {
       throw new Error('Filter must be an object.');
     }
 
-    return await this.collection.find(filter).limit(100).toArray();
+    return await collection.find(filter).limit(100).toArray();
   }
   async getSightingsPaginated(query = {}, skip = 0, limit = 50) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
-    return this.collection.find(query).
+    const collection = this._getCollection();
+    return collection.find(query).
       skip(skip).
       limit(limit).
       toArray();
   }
   async getSightingsCount(query = {}) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
-    return this.collection.countDocuments(query);
+    const collection = this._getCollection();
+    return collection.countDocuments(query);
   }
 
   async getSightingsForGeoJSON(query = {}) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
+    const collection = this._getCollection();
     
     // Only get sightings with valid coordinates
     const finalQuery = {
@@ -88,7 +113,7 @@ class DB {
       'location.coordinates.1': { $exists: true, $ne: null }  
     };
 
-    return this.collection.find(finalQuery, {
+    return collection.find(finalQuery, {
       projection: {
         date: 1,
         city: 1,
@@ -106,9 +131,7 @@ class DB {
   // Aggregation pipelines referenced from: https://www.mongodb.com/docs/manual/aggregation/,
   // https://www.w3schools.com/mongodb/mongodb_aggregations_intro.php
   async getRegionStats(query = {}, groupBy = 'country') {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
+    const collection = this._getCollection();
 
     const pipeline = [
       { $match: query },
@@ -121,12 +144,10 @@ class DB {
       { $match: { _id: { $ne: null, $ne: '' } } }
     ];
 
-    return this.collection.aggregate(pipeline).toArray();
+    return collection.aggregate(pipeline).toArray();
   }
   async getShapeDistribution(query = {}) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
+    const collection = this._getCollection();
 
     const pipeline = [
       { $match: query },
@@ -140,12 +161,10 @@ class DB {
       { $limit: 20 }
     ];
 
-    return this.collection.aggregate(pipeline).toArray();
+    return collection.aggregate(pipeline).toArray();
   }
   async getYearlyTrends(query = {}) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
+    const collection = this._getCollection();
 
     const pipeline = [
       { $match: query },
@@ -169,13 +188,12 @@ class DB {
       { $sort: { _id: 1 } }
     ];
 
-    return this.collection.aggregate(pipeline).toArray();
+    return collection.aggregate(pipeline).toArray();
   }
 
   async getSummaryStats(query = {}) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
+    const collection = this._getCollection();
+    
     const pipeline = [
       { $match: query },
       { $facet: {
@@ -224,18 +242,14 @@ class DB {
       }
     ];
 
-    const result = await this.collection.aggregate(pipeline).toArray();
+    const result = await collection.aggregate(pipeline).toArray();
     return result[0];
   }
   // reference: https://stackoverflow.com/questions/16368638/mongodb-distinct-aggregation
   async getDistinctValues(field) {
-    if (!this.collection) {
-      throw new Error('Collection not set.');
-    }
-    return this.collection.distinct(field, { [field]: { $ne: null, $ne: '' } });
+    const collection = this._getCollection();
+    return collection.distinct(field, { [field]: { $ne: null, $ne: '' } });
   }
-
-
 }
 
 export const db = new DB();
