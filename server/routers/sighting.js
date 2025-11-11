@@ -12,20 +12,77 @@ import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
 const router = express.Router();
 
 /**
- * GET /api/sightings
- *
- * Fetch all UFO sighting records matching optional filters:
- * - `year`: filters by year substring in the `date` field
- * - `shape`: case-insensitive shape match
- * - `country`: case-insensitive country code match
- *
- * @name GetSightings
- * @route {GET} /api/sightings
- * @queryparam {string} [year] - Year filter, e.g. `?year=2015`
- * @queryparam {string} [shape] - UFO shape filter, e.g. `?shape=triangle`
- * @queryparam {string} [country] - Country filter, e.g. `?country=us`
- * @returns {Sighting[]} 200 - Array of UFO sightings
- * @returns {{ error: string }} 500 - Error message if query fails
+ * @swagger
+ * /api/sightings:
+ *   get:
+ *     summary: Get UFO sightings with optional filters
+ *     description: Fetch all UFO sighting records matching optional filters
+ *       for year, shape, and country
+ *     tags:
+ *       - Sightings
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: string
+ *         description: Year filter, e.g. 2015
+ *         example: "2015"
+ *       - in: query
+ *         name: shape
+ *         schema:
+ *           type: string
+ *         description: UFO shape filter, e.g. triangle
+ *         example: "triangle"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Country filter, e.g. us
+ *         example: "us"
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: integer
+ *           default: 1
+ *         description: Page number for pagination
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 50
+ *         description: Number of results per page
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved sightings
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 pagination:
+ *                   type: object
+ *                   properties:
+ *                     page:
+ *                       type: integer
+ *                     limit:
+ *                       type: integer
+ *                     total:
+ *                       type: integer
+ *                     pages:
+ *                       type: integer
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.get('/', async (req, res) => {
   try{

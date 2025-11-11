@@ -29,7 +29,7 @@ import swaggerUi from 'swagger-ui-express';
 const swaggerDefinition = {
   openapi: '3.0.0',
   info: {
-    title: 'Express API for JSONPlaceholder',
+    title: 'UFO Sightings API',
     version: '1.0.0',
   },
 };
@@ -37,7 +37,7 @@ const swaggerDefinition = {
 const options = {
   swaggerDefinition,
   // Paths to files containing OpenAPI definitions
-  apis: ['.server/routers/*.js'],
+  apis: ['./routers/*.js'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);
