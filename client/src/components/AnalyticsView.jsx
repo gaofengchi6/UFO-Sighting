@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { fetchSummaryStats } from '../services/api';
 import SummaryCards from './SummaryCards';
+import BarChart from './BarChart';
 
 /**
  * AnalyticsView component displays statistics and charts for UFO sightings.
@@ -47,6 +48,7 @@ function AnalyticsView({ filters }) {
       }
       <div className="analytics-content">
         <SummaryCards summaryData={summaryData} loading={loading} />
+        <BarChart filters={filters} />
       </div>
     </div>
   );
