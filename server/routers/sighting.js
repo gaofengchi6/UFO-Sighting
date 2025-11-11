@@ -2,6 +2,8 @@
  * @file Express router handling the `/api/sightings` endpoint.
  * Connects to the MongoDB database, applies query filters for year, shape,
  * and country, and returns matching UFO sighting reports as JSON.
+ * Swagger documentation is done with the help of AI and Swagger Documentation.
+ * https://dev.to/kabartolo/how-to-document-an-express-api-with-swagger-ui-and-jsdoc-50do
  *
  * @module routers/sighting
  */
