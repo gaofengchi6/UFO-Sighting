@@ -26,11 +26,40 @@
   color: white;
   padding: 15px 20px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.view-switcher {
+  display: flex;
+  gap: 10px;
+}
+
+.view-switcher button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.view-switcher button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.view-switcher button.active {
+  background: white;
+  color: #2c3e50;
   font-weight: 600;
 }
 

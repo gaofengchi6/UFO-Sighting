@@ -5,6 +5,7 @@ import FiltersPanel from './components/FiltersPanel';
 import { fetchSightingsGeoJSON, fetchFilterOptions} from './services/api';
 
 function App() {
+  const [currentView, setCurrentView] = useState('map');
   const [sightings, setSightings] = useState([]);
   const [filters, setFilters] = useState({});
   const [pendingFilters, setPendingFilters] = useState({});
@@ -112,6 +113,22 @@ function App() {
     <div className="ufo-app">
       <header className="app-header">
         <h1>UFO Sightings Map</h1>
+        <nav className="view-switcher">
+          <button
+            className={currentView === 'map' ? 'active' : ''}
+            onClick={() => setCurrentView('map')}
+            type="button"
+          >
+            Map View
+          </button>
+          <button
+            className={currentView === 'analytics' ? 'active' : ''}
+            onClick={() => setCurrentView('analytics')}
+            type="button"
+          >
+            Analytics View
+          </button>
+        </nav>
       </header>
 
       <div className="app-content">
