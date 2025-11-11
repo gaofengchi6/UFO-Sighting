@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './FiltersPanel.css';
-
 
 export default function FiltersPanel({ 
   filters = {}, 
@@ -12,6 +11,7 @@ export default function FiltersPanel({
   hasPendingChanges = false
 }) {
   const [localFilters, setLocalFilters] = useState(filters);
+  const debounceRef = useRef(null);
 
   // Update local filters when props change
   useEffect(() => {
@@ -28,11 +28,24 @@ export default function FiltersPanel({
     }
     
     setLocalFilters(newFilters);
-    onFiltersChange(newFilters);
+    // debounce https://stackoverflow.com/questions/77123890/debounce-in-reactjs
+    // Debounce the parent update to avoid too many re-renders
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+    debounceRef.current = setTimeout(() => {
+      onFiltersChange(newFilters);
+    }, 200);
   };
+
   const clearFilters = () => {
     const emptyFilters = {};
     setLocalFilters(emptyFilters);
+    // Clear any pending debounce
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+    
     onFiltersChange(emptyFilters);
     if (onClearFilters) {
       onClearFilters();
@@ -46,6 +59,15 @@ export default function FiltersPanel({
   };
 
   const hasActiveFilters = Object.keys(filters).length > 0;
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="filters-panel">
