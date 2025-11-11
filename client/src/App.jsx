@@ -1,4 +1,5 @@
 import SightingsMap from './components/SightingsMap';
+import AnalyticsView from './components/AnalyticsView';
 import './App.css';
 import { useState, useEffect, useCallback } from 'react';
 import FiltersPanel from './components/FiltersPanel';
@@ -146,30 +147,36 @@ function App() {
           />
         </aside>
 
-        {/* Main Map Area */}
-        <main className="map-container">
-          <SightingsMap
-            sightings={sightings}
-            center={[40, -98]}
-            zoom={4}
-            clusterOptions={{
-              maxClusterRadius: 60,
-              spiderfyOnMaxZoom: true,
-              showCoverageOnHover: true
-            }}
-          />
-          
-          {error &&
-            <div className="error-banner">
-              {error}
-            </div>
-          }
+        {/* Main Content Area */}
+        <main className={currentView === 'map' ? 'map-container' : 'analytics-container'}>
+          {currentView === 'map' ?
+            <>
+              <SightingsMap
+                sightings={sightings}
+                center={[40, -98]}
+                zoom={4}
+                clusterOptions={{
+                  maxClusterRadius: 60,
+                  spiderfyOnMaxZoom: true,
+                  showCoverageOnHover: true
+                }}
+              />
+              
+              {error &&
+                <div className="error-banner">
+                  {error}
+                </div>
+              }
 
-          {loading.sightings &&
-            <div className="loading-overlay">
-              <div className="loading-spinner-large"></div>
-              <p>Loading sightings...</p>
-            </div>
+              {loading.sightings &&
+                <div className="loading-overlay">
+                  <div className="loading-spinner-large"></div>
+                  <p>Loading sightings...</p>
+                </div>
+              }
+            </>
+            :
+            <AnalyticsView />
           }
         </main>
       </div>
