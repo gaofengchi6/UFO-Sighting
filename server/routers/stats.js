@@ -184,18 +184,72 @@ router.get('/shape-distribution', async (req, res) => {
 });
 
 /**
- * GET /api/stats/yearly-trends
- *
- * Returns sightings count per year, optionally filtered by shape, country, or state.
- * Response format: Array of objects with `_id` (year as string) and `count` (number of sightings).
- * Sorted by year in ascending order.
- *
- * @name GetYearlyTrends
- * @route {GET} /api/stats/yearly-trends
- * @queryparam {string} [shape] - Filter by UFO shape.
- * @queryparam {string} [country] - Filter by country code.
- * @queryparam {string} [state] - Filter by state.
- * @returns {Array<{_id: string, count: number}>} Array of yearly trend statistics.
+ * @swagger
+ * /api/stats/yearly-trends:
+ *   get:
+ *     summary: Get sightings count by year
+ *     description: Returns sightings count per year, optionally filtered by shape,
+ *       country, or state. Sorted by year in ascending order.
+ *     tags:
+ *       - Statistics
+ *     parameters:
+ *       - in: query
+ *         name: shape
+ *         schema:
+ *           type: string
+ *         description: Filter by UFO shape
+ *         example: "triangle"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Filter by country code
+ *         example: "us"
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: Filter by state
+ *         example: "ca"
+ *       - in: query
+ *         name: yearStart
+ *         schema:
+ *           type: string
+ *         description: Inclusive start year for range filter
+ *         example: "2000"
+ *       - in: query
+ *         name: yearEnd
+ *         schema:
+ *           type: string
+ *         description: Inclusive end year for range filter
+ *         example: "2020"
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved yearly trend statistics
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   _id:
+ *                     type: string
+ *                     description: Year as string
+ *                     example: "2015"
+ *                   count:
+ *                     type: integer
+ *                     description: Number of sightings in this year
+ *                     example: 789
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.get('/yearly-trends', async (req, res) => {
   try {
