@@ -23,7 +23,8 @@ const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
 const distExists = fs.existsSync(clientDistPath);
 
 // Swagger
-const swaggerJSDoc = require('swagger-jsdoc');
+import swaggerJSDoc from 'swagger-jsdoc';
+import swaggerUi from 'swagger-ui-express';
 
 const swaggerDefinition = {
   openapi: '3.0.0',
@@ -40,7 +41,6 @@ const options = {
 };
 
 const swaggerSpec = swaggerJSDoc(options);
-const swaggerUi = require('swagger-ui-express');
 
 /**
  * Serve static client assets if a build exists.
