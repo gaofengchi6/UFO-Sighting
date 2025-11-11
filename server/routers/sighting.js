@@ -110,6 +110,107 @@ router.get('/', async (req, res) => {
   }
 });
 
+/**
+ * @swagger
+ * /api/sightings/geojson:
+ *   get:
+ *     summary: Get UFO sightings as GeoJSON
+ *     description: Fetch UFO sighting records with geographic coordinates
+ *       in GeoJSON format for map visualization
+ *     tags:
+ *       - Sightings
+ *     parameters:
+ *       - in: query
+ *         name: year
+ *         schema:
+ *           type: string
+ *         description: Year filter, e.g. 2015
+ *         example: "2015"
+ *       - in: query
+ *         name: shape
+ *         schema:
+ *           type: string
+ *         description: UFO shape filter, e.g. triangle
+ *         example: "triangle"
+ *       - in: query
+ *         name: country
+ *         schema:
+ *           type: string
+ *         description: Country filter, e.g. us
+ *         example: "us"
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: State filter, e.g. ca
+ *         example: "ca"
+ *       - in: query
+ *         name: yearStart
+ *         schema:
+ *           type: string
+ *         description: Start year for range filter
+ *         example: "2000"
+ *       - in: query
+ *         name: yearEnd
+ *         schema:
+ *           type: string
+ *         description: End year for range filter
+ *         example: "2020"
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved sightings as GeoJSON
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 type:
+ *                   type: string
+ *                   example: "FeatureCollection"
+ *                 features:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       type:
+ *                         type: string
+ *                         example: "Feature"
+ *                       geometry:
+ *                         type: object
+ *                         properties:
+ *                           type:
+ *                             type: string
+ *                             example: "Point"
+ *                           coordinates:
+ *                             type: array
+ *                             items:
+ *                               type: number
+ *                             example: [-98.0, 40.0]
+ *                       properties:
+ *                         type: object
+ *                         properties:
+ *                           id:
+ *                             type: string
+ *                           date:
+ *                             type: string
+ *                           city:
+ *                             type: string
+ *                           state:
+ *                             type: string
+ *                           country:
+ *                             type: string
+ *                           shape:
+ *                             type: string
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.get('/geojson', async (req, res) => {
   try {
     const query = buildSightingsQuery(req.query);
