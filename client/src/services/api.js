@@ -49,3 +49,32 @@ export const fetchSightings = async (filters = {}, page = 1, limit = 50) => {
 export const fetchSummaryStats = async (filters = {}) => {
   return fetchStats('summary', filters);
 };
+
+/**
+ * Fetch yearly trends data for bar chart
+ * @param {Object} filters - Filter parameters
+ * @returns {Promise<Array>} Array of yearly trend objects
+ */
+export const fetchYearlyTrends = async (filters = {}) => {
+  return fetchStats('yearly-trends', filters);
+};
+
+/**
+ * Fetch shape distribution data for bar chart
+ * @param {Object} filters - Filter parameters
+ * @returns {Promise<Array>} Array of shape distribution objects
+ */
+export const fetchShapeDistribution = async (filters = {}) => {
+  return fetchStats('shape-distribution', filters);
+};
+
+/**
+ * Fetch region count data for bar chart
+ * @param {Object} filters - Filter parameters
+ * @param {string} groupBy - 'country' or 'state'
+ * @returns {Promise<Array>} Array of region count objects
+ */
+export const fetchRegionCount = async (filters = {}, groupBy = 'country') => {
+  const queryParams = { ...filters, groupBy };
+  return fetchStats('region-count', queryParams);
+};
