@@ -9,5 +9,8 @@
     "test": "mocha \"test/**/*.test.mjs\" --timeout 10000"
   },
   "author": "Fengchi Gao, Alexander Roxas",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "mongodb": "^6.20.0"
+  }
 }
