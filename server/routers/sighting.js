@@ -247,6 +247,52 @@ router.get('/geojson', async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch GeoJSON data' });
   }
 });
+
+/**
+ * @swagger
+ * /api/sightings/filter-options:
+ *   get:
+ *     summary: Get available filter options
+ *     description: Retrieve distinct values for shapes, countries, and states
+ *       to populate filter dropdowns in the UI
+ *     tags:
+ *       - Sightings
+ *     responses:
+ *       200:
+ *         description: Successfully retrieved filter options
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 shapes:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                   description: Sorted list of distinct UFO shapes
+ *                   example: ["circle", "disk", "light", "triangle"]
+ *                 countries:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                   description: Sorted list of distinct country codes
+ *                   example: ["ca", "gb", "us"]
+ *                 states:
+ *                   type: array
+ *                   items:
+ *                     type: string
+ *                   description: Sorted list of distinct state codes
+ *                   example: ["ca", "ny", "tx"]
+ *       500:
+ *         description: Server error
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 router.get('/filter-options', async (req, res) => {
   try {
     const [shapes, countries, states] = await Promise.all([
