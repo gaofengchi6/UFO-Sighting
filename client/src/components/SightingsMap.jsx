@@ -1,6 +1,7 @@
 import { MapContainer, TileLayer } from 'react-leaflet';
 import { Icon } from 'leaflet';
 import MarkerClusters from './MarkerClusters';
+import SightingPopup from './SightingPopup';
 import 'leaflet/dist/leaflet.css';
 import markerImage from '../assets/marker.png';
 import './Map.css';
@@ -21,7 +22,6 @@ const defaultProps = {
   sightings: []
 };
 
-// Default icon
 const defaultIcon = new Icon({
   iconUrl: markerImage,
   iconSize: [25, 41],
@@ -29,15 +29,9 @@ const defaultIcon = new Icon({
   popupAnchor: [1, -34]
 });
 
-// Default popup renderer
-const defaultRenderPopup = sighting => `
-  <div>
-    <b>${sighting.name}</b>
-    ${sighting.type ? `<br>Type: ${sighting.type}` : ''}
-    ${sighting.date ? `<br>Date: ${sighting.date}` : ''}
-    ${sighting.description ? `<br>${sighting.description}` : ''}
-  </div>`;
-
+const defaultRenderPopup = (sighting) => {
+  return <SightingPopup sighting={sighting} />;
+};
 // Main map component
 export default function SightingsMap({
   sightings = defaultProps.sightings,

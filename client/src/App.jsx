@@ -1,16 +1,184 @@
 import SightingsMap from './components/SightingsMap';
 import './App.css';
+import { useState, useEffect, useCallback } from 'react';
+import FiltersPanel from './components/FiltersPanel';
+import { fetchSightingsGeoJSON, fetchFilterOptions} from './services/api';
 
 function App() {
-  const sightings = [
-    { id: 1, lat: 45.5017, lng: -73.5673, name: 'Montreal', type: 'Bird', date: '2024-01-15' },
-    { id: 2, lat: 45.508, lng: -73.55, name: 'Plateau', type: 'Mammal' },
-  ];
+  const [sightings, setSightings] = useState([]);
+  const [filters, setFilters] = useState({});
+  const [pendingFilters, setPendingFilters] = useState({});
+  const [filterOptions, setFilterOptions] = useState({ shapes: [], countries: [], states: [] });
+  const [stats, setStats] = useState({ total: 0, filtered: 0, lastUpdate: '' });
+  const [loading, setLoading] = useState({ sightings: false, filters: false });
+  const [error, setError] = useState(null);
+
+  // Load filter options on mount
+  useEffect(() => {
+    const loadFilterOptions = async () => {
+      try {
+        setLoading(prev => ({ ...prev, filters: true }));
+        const options = await fetchFilterOptions();
+        setFilterOptions(options);
+      } catch (err) {
+        console.error('Error loading filter options:', err);
+        setError('Failed to load filter options');
+      } finally {
+        setLoading(prev => ({ ...prev, filters: false }));
+      }
+    };
+
+    loadFilterOptions();
+  }, []);
+
+  // Load default sightings (2010) on first load
+  useEffect(() => {
+    const loadDefaultSightings = async () => {
+      try {
+        setLoading(prev => ({ ...prev, sightings: true }));
+        setError(null);
+
+        // Load sightings 2010 by default
+        const defaultFilters = { year: '2012' };
+        const geoJSON = await fetchSightingsGeoJSON(defaultFilters);
+        const features = geoJSON.type === 'FeatureCollection' ? geoJSON.features : [];
+        setSightings(features);
+
+        setStats({
+          filtered: features.length,
+          lastUpdate: new Date().toLocaleDateString()
+        });
+
+      } catch (err) {
+        console.error('Error loading default sightings:', err);
+        setError('Failed to load default sightings');
+        // Fallback to empty array
+        setSightings([]);
+      } finally {
+        setLoading(prev => ({ ...prev, sightings: false }));
+      }
+    };
+
+    loadDefaultSightings();
+  }, []);
+
+  // Load sightings and stats when filters are applied
+  const loadData = useCallback(async (currentFilters) => {
+    try {
+      setLoading(prev => ({ ...prev, sightings: true }));
+      setError(null);
+
+      // Load sightings with current filters
+      const geoJSON = await fetchSightingsGeoJSON(currentFilters);
+      const features = geoJSON.type === 'FeatureCollection' ? geoJSON.features : [];
+      setSightings(features);
+
+      setStats({
+        filtered: features.length,
+        lastUpdate: new Date().toLocaleDateString()
+      });
+
+    } catch (err) {
+      console.error('Error loading data:', err);
+      setError('Failed to load sightings data');
+      setSightings([]);
+    } finally {
+      setLoading(prev => ({ ...prev, sightings: false }));
+    }
+  }, []);
+
+  const handleFiltersChange = (newFilters) => {
+    // Only update pending filters
+    setPendingFilters(newFilters);
+  };
+
+  const applyFilters = () => {
+    // Apply the pending filters and trigger API call
+    setFilters(pendingFilters);
+    loadData(pendingFilters);
+  };
+
+  const clearFilters = () => {
+    const emptyFilters = {};
+    setPendingFilters(emptyFilters);
+    setFilters(emptyFilters);
+    // Load default data when clearing filters
+    loadData({ year: '2010' });
+  };
+
+  const hasPendingChanges = JSON.stringify(pendingFilters) !== JSON.stringify(filters);
 
   return (
-    <div className="App">
-      <SightingsMap sightings={sightings} />
+    <div className="ufo-app">
+      <header className="app-header">
+        <h1>UFO Sightings Map</h1>
+      </header>
+
+      <div className="app-content">
+        {/* Filters Panel */}
+        <aside className="filters-sidebar">
+          <FiltersPanel
+            // Use pending filters for display
+            filters={pendingFilters} 
+            onFiltersChange={handleFiltersChange}
+            filterOptions={filterOptions}
+            loading={loading.filters}
+            onApplyFilters={applyFilters}
+            onClearFilters={clearFilters}
+            hasPendingChanges={hasPendingChanges}
+          />
+        </aside>
+
+        {/* Main Map Area */}
+        <main className="map-container">
+          <SightingsMap
+            sightings={sightings}
+            center={[40, -98]}
+            zoom={4}
+            clusterOptions={{
+              maxClusterRadius: 60,
+              spiderfyOnMaxZoom: true,
+              showCoverageOnHover: true
+            }}
+          />
+          
+          {error &&
+            <div className="error-banner">
+              {error}
+            </div>
+          }
+
+          {loading.sightings &&
+            <div className="loading-overlay">
+              <div className="loading-spinner-large"></div>
+              <p>Loading sightings...</p>
+            </div>
+          }
+        </main>
+      </div>
+
+      {/* Stats Footer */}
+      <footer className="stats-footer">
+        <div className="stats-container">
+          <div className="stat-item">
+            <span className="stat-label">Filtered:</span>
+            <span className="stat-value">{stats.filtered.toLocaleString()}</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-label">Last Updated:</span>
+            <span className="stat-value">{stats.lastUpdate}</span>
+          </div>
+          {hasPendingChanges && 
+            <div className="stat-item">
+              <span className="stat-label">
+                Filters not applied
+              </span>
+            </div>
+          }
+        </div>
+      </footer>
     </div>
   );
 }
+
 export default App;
