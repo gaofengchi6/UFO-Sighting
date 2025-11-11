@@ -40,3 +40,12 @@ export const fetchSightings = async (filters = {}, page = 1, limit = 50) => {
   if (!response.ok) throw new Error('Failed to fetch sightings');
   return response.json();
 };
+
+/**
+ * Fetch summary statistics for the analytics view
+ * @param {Object} filters - Filter parameters (year, yearStart, yearEnd, shape, country, state)
+ * @returns {Promise<Object>} Summary stats object
+ */
+export const fetchSummaryStats = async (filters = {}) => {
+  return fetchStats('summary', filters);
+};

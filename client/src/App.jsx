@@ -176,7 +176,7 @@ function App() {
               }
             </>
             :
-            <AnalyticsView />
+            <AnalyticsView filters={filters} />
           }
         </main>
       </div>
