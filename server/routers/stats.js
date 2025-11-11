@@ -1,6 +1,6 @@
 /**
  * @file Express router for statistics endpoints under `/api/stats`.
- * Phase 1: stub implementations that return HTTP 501 Not Implemented.
+ * Provides endpoints for analytics and statistics data.
  *
  * @module routers/stats
  */
@@ -12,13 +12,20 @@ const router = express.Router();
 /**
  * GET /api/stats/region-count
  *
- * Returns total sightings per country or state for an optional year range.
- * Phase 1 returns a stub response with HTTP 501 to indicate not implemented.
+ * Returns total sightings per country or state, optionally filtered by year range,
+ * shape, or region.
+ * Response format: Array of objects with `_id` (region name) and `count` (number of sightings).
  *
  * @name GetRegionCount
  * @route {GET} /api/stats/region-count
  * @queryparam {string} [yearStart] - Inclusive start year.
  * @queryparam {string} [yearEnd] - Inclusive end year.
+ * @queryparam {string} [year] - Single year filter.
+ * @queryparam {string} [shape] - Filter by UFO shape.
+ * @queryparam {string} [country] - Filter by country code.
+ * @queryparam {string} [state] - Filter by state.
+ * @queryparam {string} [groupBy] - Group by 'country' or 'state'. Defaults to 'country'.
+ * @returns {Array<{_id: string, count: number}>} Array of region statistics.
  */
 router.get('/region-count', async (req, res) => {
   try {
@@ -36,12 +43,18 @@ router.get('/region-count', async (req, res) => {
 /**
  * GET /api/stats/shape-distribution
  *
- * Returns a breakdown of sightings by UFO shape, optionally filtered by country.
- * Phase 1 returns a stub response with HTTP 501 to indicate not implemented.
+ * Returns a breakdown of sightings by UFO shape, optionally filtered by year, country, or state.
+ * Response format: Array of objects with `_id` (shape name) and `count` (number of sightings).
+ * Limited to top 20 shapes by count.
  *
  * @name GetShapeDistribution
  * @route {GET} /api/stats/shape-distribution
- * @queryparam {string} [country] - Two-letter country code.
+ * @queryparam {string} [year] - Single year filter.
+ * @queryparam {string} [yearStart] - Inclusive start year.
+ * @queryparam {string} [yearEnd] - Inclusive end year.
+ * @queryparam {string} [country] - Filter by country code.
+ * @queryparam {string} [state] - Filter by state.
+ * @returns {Array<{_id: string, count: number}>} Array of shape distribution statistics.
  */
 router.get('/shape-distribution', async (req, res) => {
   try {
@@ -56,11 +69,17 @@ router.get('/shape-distribution', async (req, res) => {
 
 /**
  * GET /api/stats/yearly-trends
- * 
- * Returns sightings count per year
+ *
+ * Returns sightings count per year, optionally filtered by shape, country, or state.
+ * Response format: Array of objects with `_id` (year as string) and `count` (number of sightings).
+ * Sorted by year in ascending order.
+ *
  * @name GetYearlyTrends
  * @route {GET} /api/stats/yearly-trends
- * @returns Yearly trends data.
+ * @queryparam {string} [shape] - Filter by UFO shape.
+ * @queryparam {string} [country] - Filter by country code.
+ * @queryparam {string} [state] - Filter by state.
+ * @returns {Array<{_id: string, count: number}>} Array of yearly trend statistics.
  */
 router.get('/yearly-trends', async (req, res) => {
   try {
@@ -75,7 +94,24 @@ router.get('/yearly-trends', async (req, res) => {
 
 /**
  * GET /api/stats/summary
- * Returns overall statistics summary
+ *
+ * Returns overall statistics summary including total sightings, top shape, peak year,
+ * and top countries.
+ * Response format: Object with nested arrays containing statistics.
+ *
+ * @name GetSummaryStats
+ * @route {GET} /api/stats/summary
+ * @queryparam {string} [year] - Single year filter.
+ * @queryparam {string} [yearStart] - Inclusive start year.
+ * @queryparam {string} [yearEnd] - Inclusive end year.
+ * @queryparam {string} [shape] - Filter by UFO shape.
+ * @queryparam {string} [country] - Filter by country code.
+ * @queryparam {string} [state] - Filter by state.
+ * @returns {Object} Summary statistics object with:
+ *   - totalSightings: Array with one object containing `count`
+ *   - topShape: Array with one object containing `_id` (shape) and `count`
+ *   - peakYear: Array with one object containing `_id` (year) and `count`
+ *   - byCountry: Array of top 10 countries with `_id` (country) and `count`
  */
 router.get('/summary', async (req, res) => {
   try {
