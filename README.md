@@ -10,19 +10,14 @@ Transform raw UFO data into visual display through applying react leaflet, chart
 
 ## Setup
 1. Clone the repo : [link]https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi
-2. From the project root: cd client
-3. npm install
-4. npm run build
-5. cd ../server
-6. npm install
-7. Create a .env file 
+2. Create a .env file that in the project folder
 ```
 ATLAS_URI='atlas_uri'
 DB_NAME=ufo
 COLLECTION_NAME=sightings
 PORT='your_port'
 ```
-8. node bin/www
+3. From the project root: npm install && npm start
 
 ## Attributions
 
