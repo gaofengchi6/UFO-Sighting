@@ -9,7 +9,7 @@ Build a full stack app with express API and react front-end.
 Transform raw UFO data into visual display through applying react leaflet, chart.js.
 
 ## Setup
-1. Clone the repo : [link]https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi
+1. Clone the repo : https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi.git
 2. Create a .env file that in the project folder
 ```
 ATLAS_URI='atlas_uri'
