@@ -42,7 +42,9 @@ PORT='your_port'
 
 ## APP Screenshots
 ### Map
-![map](screenshot_map.png)
-![map1](screenshot_map1.png)
+![map](screenshots/screenshot_map.png)
+![map1](screenshots/screenshot_map1.png)
 ### Chart
-![chart](screenshot_chart.png)
+![chart](screenshots/screenshot_chart.png)
+### SwaggerUi
+![swagger](screenshots/screenshot_swagger.png)
