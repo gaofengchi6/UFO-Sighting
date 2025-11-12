@@ -21,19 +21,23 @@ PORT='your_port'
 
 ## Attributions
 
-###
-- Primary Dataset [National UFO Reporting Center (NUFORC)](https://nuforc.org/)
+### Data Source
+- Primary Dataset: [National UFO Reporting Center (NUFORC) Databank](https://nuforc.org/databank/)
 
-- Frontend:
-  - React Framework
-  - [React-Leaflet]https://react-leaflet.js.org/
-  - [Chart.js]https://www.chartjs.org/
+### Frontend
+- React Framework
+- [React-Leaflet](https://react-leaflet.js.org/)
+- [Chart.js](https://www.chartjs.org/)
 
-- Backend
-  - Node.js
-  - Express
-  - [MongoDB Aggregation Pipeline]https://www.mongodb.com/resources/products/capabilities/aggregation-pipeline
-  - [MongoDB Atlas]https://www.mongodb.com/products/platform/atlas-database
+### Backend
+- Node.js
+- Express
+- [MongoDB Aggregation Pipeline](https://www.mongodb.com/resources/products/capabilities/aggregation-pipeline)
+- [MongoDB Atlas](https://www.mongodb.com/products/platform/atlas-database)
+
+### Developers
+- Alexander Roxas
+- Fengchi Gao
 
 
 ## APP Screenshots
