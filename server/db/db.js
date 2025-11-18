@@ -1,7 +1,10 @@
 /* eslint-disable no-dupe-keys */
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile('../.env');
+if (process.env.NODE_ENV !== 'test') {
+  process.loadEnvFile('../.env');
+}
+
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
@@ -22,6 +25,9 @@ class DB {
   async connect(dbName) {
     if (instance.db || this.isTestMode) {
       return;
+    }
+    if (!dbUrl && !this.isTestMode) {
+      throw new Error('Database URL not found. Check your .env file and ATLAS_URI variable.');
     }
     this.mongoClient = new MongoClient(dbUrl, {
       serverApi: {
