@@ -1,7 +1,7 @@
 /* eslint-disable no-dupe-keys */
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
-process.loadEnvFile();
+process.loadEnvFile('../.env');
 const dbUrl = process.env.ATLAS_URI;
 
 let instance = null;
