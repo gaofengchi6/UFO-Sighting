@@ -44,10 +44,11 @@ export default function SightingsMap({
   renderPopup = defaultRenderPopup,
   icon = defaultIcon,
   className = '',
-  style = { height: '100vh', width: '100%' }
+  style = {}
 }) {
+  const containerStyle = style.height ? style : { height: '100%', width: '100%', ...style };
   return (
-    <div className={className} style={style}>
+    <div className={className} style={containerStyle}>
       <MapContainer center={center} zoom={zoom} style={{ height: '100%', width: '100%' }}>
         <TileLayer url={tileUrl} attribution={attribution} />
         
