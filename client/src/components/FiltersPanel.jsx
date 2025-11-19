@@ -1,22 +1,19 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import './FiltersPanel.css';
 
 export default function FiltersPanel({ 
-  filters = {}, 
-  onFiltersChange, 
+  initialFilters = {}, 
   filterOptions = { shapes: [], countries: [], states: [] },
   loading = false,
   onApplyFilters,
-  onClearFilters,
-  hasPendingChanges = false
+  onClearFilters
 }) {
-  const [localFilters, setLocalFilters] = useState(filters);
-  const debounceRef = useRef(null);
+  const [localFilters, setLocalFilters] = useState(initialFilters);
 
-  // Update local filters when props change
+  // Only update local filters when initialFilters change
   useEffect(() => {
-    setLocalFilters(filters);
-  }, [filters]);
+    setLocalFilters(initialFilters);
+  }, [initialFilters]);
 
   const handleFilterChange = (key, value) => {
     const newFilters = { ...localFilters };
@@ -28,25 +25,11 @@ export default function FiltersPanel({
     }
     
     setLocalFilters(newFilters);
-    // debounce https://stackoverflow.com/questions/77123890/debounce-in-reactjs
-    // Debounce the parent update to avoid too many re-renders
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current);
-    }
-    debounceRef.current = setTimeout(() => {
-      onFiltersChange(newFilters);
-    }, 200);
   };
 
   const clearFilters = () => {
     const emptyFilters = {};
     setLocalFilters(emptyFilters);
-    // Clear any pending debounce
-    if (debounceRef.current) {
-      clearTimeout(debounceRef.current);
-    }
-    
-    onFiltersChange(emptyFilters);
     if (onClearFilters) {
       onClearFilters();
     }
@@ -54,20 +37,12 @@ export default function FiltersPanel({
 
   const applyFilters = () => {
     if (onApplyFilters) {
-      onApplyFilters();
+      onApplyFilters(localFilters);
     }
   };
 
-  const hasActiveFilters = Object.keys(filters).length > 0;
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
-      }
-    };
-  }, []);
+  const hasActiveFilters = Object.keys(localFilters).length > 0;
+  const hasChanges = JSON.stringify(localFilters) !== JSON.stringify(initialFilters);
 
   return (
     <div className="filters-panel">
@@ -78,6 +53,7 @@ export default function FiltersPanel({
             className="clear-filters-btn"
             onClick={clearFilters}
             type="button"
+            disabled={loading}
           >
             Clear All
           </button>
@@ -90,7 +66,7 @@ export default function FiltersPanel({
           <label className="filter-label">Year</label>
           <input
             type="number"
-            placeholder="e.g., 2014"
+            placeholder="2010 by default"
             value={localFilters.year || ''}
             onChange={(e) => handleFilterChange('year', e.target.value)}
             disabled={loading}
@@ -178,13 +154,13 @@ export default function FiltersPanel({
       {/* Apply Filters Button */}
       <div className="filters-actions">
         <button
-          className={`apply-filters-btn ${hasPendingChanges ? 'has-changes' : ''}`}
+          className={`apply-filters-btn ${hasChanges ? 'has-changes' : ''}`}
           onClick={applyFilters}
-          disabled={loading || !hasPendingChanges}
+          disabled={loading || !hasChanges}
           type="button"
         >
           {loading ? 'Applying...' : 'Apply Filters'}
-          {hasPendingChanges && ' *'}
+          {hasChanges && ' *'}
         </button>
       </div>
 

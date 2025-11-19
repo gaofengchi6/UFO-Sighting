@@ -9,7 +9,6 @@ function App() {
   const [currentView, setCurrentView] = useState('map');
   const [sightings, setSightings] = useState([]);
   const [filters, setFilters] = useState({});
-  const [pendingFilters, setPendingFilters] = useState({});
   const [filterOptions, setFilterOptions] = useState({ shapes: [], countries: [], states: [] });
   const [stats, setStats] = useState({ total: 0, filtered: 0, lastUpdate: '' });
   const [loading, setLoading] = useState({ sightings: false, filters: false });
@@ -89,26 +88,18 @@ function App() {
     }
   }, []);
 
-  const handleFiltersChange = (newFilters) => {
-    // Only update pending filters
-    setPendingFilters(newFilters);
-  };
-
-  const applyFilters = () => {
-    // Apply the pending filters and trigger API call
-    setFilters(pendingFilters);
-    loadData(pendingFilters);
+  const applyFilters = (newFilters) => {
+    // Apply the filters and trigger API call
+    setFilters(newFilters);
+    loadData(newFilters);
   };
 
   const clearFilters = () => {
     const emptyFilters = {};
-    setPendingFilters(emptyFilters);
     setFilters(emptyFilters);
     // Load default data when clearing filters
     loadData({ year: '2010' });
   };
-
-  const hasPendingChanges = JSON.stringify(pendingFilters) !== JSON.stringify(filters);
 
   return (
     <div className="ufo-app">
@@ -136,14 +127,11 @@ function App() {
         {/* Filters Panel */}
         <aside className="filters-sidebar">
           <FiltersPanel
-            // Use pending filters for display
-            filters={pendingFilters} 
-            onFiltersChange={handleFiltersChange}
+            initialFilters={filters}
             filterOptions={filterOptions}
             loading={loading.filters}
             onApplyFilters={applyFilters}
             onClearFilters={clearFilters}
-            hasPendingChanges={hasPendingChanges}
           />
         </aside>
 
@@ -192,13 +180,6 @@ function App() {
             <span className="stat-label">Last Updated:</span>
             <span className="stat-value">{stats.lastUpdate}</span>
           </div>
-          {hasPendingChanges && 
-            <div className="stat-item">
-              <span className="stat-label">
-                Filters not applied
-              </span>
-            </div>
-          }
         </div>
         <div className="footer-attribution">
           <div className="footer-team">
