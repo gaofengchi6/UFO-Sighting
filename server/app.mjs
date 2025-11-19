@@ -9,17 +9,13 @@
 
 import express from 'express';
 import path from 'path';
-import fs from 'fs';
 import sightingRouter from './routers/sighting.js';
 import statsRouter from './routers/stats.js';
-import { fileURLToPath } from 'url';
 
 const app = express();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const clientDistPath = path.join(__dirname, '..', 'client', 'dist');
-const distExists = fs.existsSync(clientDistPath);
+const clientDistPath = path.join('..', 'client', 'dist');
+app.use(express.static(clientDistPath));
 
 // Swagger
 import swaggerJSDoc from 'swagger-jsdoc';
@@ -41,12 +37,6 @@ const options = {
 
 const swaggerSpec = swaggerJSDoc(options);
 
-/**
- * Serve static client assets if a build exists.
- */
-if (distExists) {
-  app.use(express.static(clientDistPath));
-}
 
 /**
  * API: Sightings endpoints.
@@ -67,10 +57,5 @@ app.use('/api/stats', statsRouter);
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-if (distExists) {
-  app.get(/.*/, (req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
-  });
-}
 
 export default app;
