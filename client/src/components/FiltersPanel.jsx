@@ -79,7 +79,7 @@ export default function FiltersPanel({
           <label className="filter-label">Year</label>
           <input
             type="number"
-            placeholder="2010 by default"
+            placeholder="Enter A Specific Date"
             value={localFilters.year || ''}
             onChange={(e) => handleFilterChange('year', e.target.value)}
             disabled={loading}
