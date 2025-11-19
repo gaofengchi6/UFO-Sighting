@@ -175,15 +175,13 @@ function NewApp() {
             surge in reports from every continent surfaced. Was it cultural,
             technological, or something truly unexplained?
           </p>
-        
 
           <section className="hero-map-section">
             <div className="section-heading">
-              <h2>Global Snapshot</h2>
+              <h3>Global Snapshot in 2013</h3>
               <p>
-                A static map will highlight aggregate activity and clusters across
-                the world. This scene sets the stage before the interactive
-                explorer kicks in.
+                A static map highlighting aggregate activity and clusters across
+                the world during the peak year.
               </p>
             </div>
             <StaticMap
@@ -192,50 +190,53 @@ function NewApp() {
               error={staticMapError}
             />
           </section>
-        </section>
 
-        <section className="highlight-section">
-          <h2>Most Active Country: United States</h2>
-          <p>
-            With more reports than anywhere else, the United States became the
-            world&rsquo;s UFO hotspot. Population, geography, or culture could
-            explain the trend—or maybe something stranger.
-          </p>
-          <StaticChart
-            data={countryData}
-            loading={countryLoading}
-            error={countryError}
-          />
-        </section>
+          <div className="peak-stats-grid">
+            <div className="peak-stat-item">
+              <h3>Most Active Country in 2013</h3>
+              <p>
+                The United States reported more sightings than any other country
+                during 2013. Population, geography, or culture could explain the
+                trend—or maybe something stranger.
+              </p>
+              <StaticChart
+                data={countryData}
+                loading={countryLoading}
+                error={countryError}
+              />
+            </div>
 
-        <section className="highlight-section">
-          <h2>Most Active State: California</h2>
-          <p>
-            Within the United States, California reported more sightings in 2013
-            than any other state. Explore which states were hotspots during the
-            peak year.
-          </p>
-          <StaticChart
-            data={stateData}
-            loading={stateLoading}
-            error={stateError}
-            formatLabel={(label) => label.toUpperCase()}
-          />
-        </section>
+            <div className="peak-stat-item">
+              <h3>Most Active State in 2013</h3>
+              <p>
+                Within the United States, California led with the most reports
+                during the peak year. Explore which states were hotspots.
+              </p>
+              <StaticChart
+                data={stateData}
+                loading={stateLoading}
+                error={stateError}
+                formatLabel={(label) => label.toUpperCase()}
+              />
+            </div>
 
-        <section className="highlight-section">
-          <h2>Top Shape Observed: Light</h2>
-          <p>
-            Across thousands of sightings in 2013, simple lights dominate the
-            reports. This chart shows which shapes were most commonly reported
-            during the peak year.
-          </p>
-          <StaticChart
-            data={shapeData}
-            loading={shapeLoading}
-            error={shapeError}
-            formatLabel={(label) => label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}
-          />
+            <div className="peak-stat-item">
+              <h3>Top Shape Observed in 2013</h3>
+              <p>
+                Across thousands of sightings in 2013, simple lights dominated
+                the reports. This chart shows which shapes were most commonly
+                reported during the peak year.
+              </p>
+              <StaticChart
+                data={shapeData}
+                loading={shapeLoading}
+                error={shapeError}
+                formatLabel={(label) =>
+                  label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
+                }
+              />
+            </div>
+          </div>
         </section>
 
         <section className="explore-section">
