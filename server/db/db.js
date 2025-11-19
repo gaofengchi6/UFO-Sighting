@@ -1,4 +1,3 @@
-/* eslint-disable no-dupe-keys */
 import { MongoClient, ServerApiVersion } from 'mongodb';
 import process from 'node:process';
 if (process.env.NODE_ENV !== 'test') {
@@ -147,7 +146,7 @@ class DB {
       }
       },
       { $sort: { count: -1 } },
-      { $match: { _id: { $ne: null, $ne: '' } } }
+      { $match: { _id: { $nin: [null, ''] } } }
     ];
 
     return collection.aggregate(pipeline).toArray();
@@ -163,7 +162,7 @@ class DB {
       }
       },
       { $sort: { count: -1 } },
-      { $match: { _id: { $ne: null, $ne: '' } } },
+      { $match: { _id: { $nin: [null, ''] } } },
       { $limit: 20 }
     ];
 
@@ -205,7 +204,7 @@ class DB {
       { $facet: {
         totalSightings: [{ $count: 'count' }],
         topShape: [
-          { $match: { shape: { $ne: null, $ne: '' } } },
+          { $match: { shape: { $nin: [null, ''] } } },
           { $group: { _id: '$shape', count: { $sum: 1 } } },
           { $sort: { count: -1 } },
           { $limit: 1 }
@@ -227,7 +226,7 @@ class DB {
           { $limit: 1 }
         ],
         byCountry: [
-          { $match: { country: { $ne: null, $ne: '' } } },
+          { $match: { country: { $nin: [null, ''] } } },
           { $group: { _id: '$country', count: { $sum: 1 } } },
           { $sort: { count: -1 } },
           { $limit: 10 }
@@ -254,7 +253,7 @@ class DB {
   // reference: https://stackoverflow.com/questions/16368638/mongodb-distinct-aggregation
   async getDistinctValues(field) {
     const collection = this._getCollection();
-    return collection.distinct(field, { [field]: { $ne: null, $ne: '' } });
+    return collection.distinct(field, { [field]: { $nin: [null, ''] } });
   }
 }
 
