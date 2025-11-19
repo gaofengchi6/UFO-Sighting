@@ -29,12 +29,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 .app-header h1 {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 600;
+  align-items: center;
+  gap: 12px;
+}
+
+#ufo-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+#ufo-logo:hover {
+  transform: rotate(15deg) scale(1.1);
 }
 
 .view-switcher {
@@ -334,24 +348,82 @@
   animation: spin 1s linear infinite;
   margin-bottom: 10px;
 }
+
 /* spinner references https://stackoverflow.com/questions/55155190/loader-spinner-css-with-span-element */
 @keyframes spin {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
 
+/* Mobile Filter Toggle Button */
+.mobile-filter-toggle {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  background: #3aa0e4;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.mobile-filter-toggle:hover {
+  background: #2674a8;
+  transform: scale(1.1);
+}
+
+.mobile-filter-toggle.filter-open {
+  background: #eb5241;
+}
+
+.mobile-filter-toggle.filter-open:hover {
+  background: #bd382a;
+}
+#ufo-logo {
+  height: 50px;
+}
+
 /* Responsive design */
-@media (max-width: 700px) {
+@media (max-width: 750px) {
   .app-content {
     flex-direction: column;
   }
   
   .filters-sidebar {
-    width: 100%;
-    min-width: auto;
-    max-height: 400px;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 85%;
+    height: 100%;
+    max-height: none;
+    z-index: 1000;
     border-right: none;
-    border-bottom: 1px solid #e1e5e9;
+    border-bottom: none;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+    transition: left 0.3s ease;
+  }
+  
+  .filters-sidebar.mobile-open {
+    left: 0;
+  }
+  
+  .mobile-filter-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .map-container,
+  .analytics-container {
+    width: 100%;
+    height: 100%;
   }
   
   .stats-container {
@@ -387,5 +459,52 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+  
+  .app-header {
+    padding: 12px 15px;
+  }
+  
+  .app-header h1 {
+    font-size: 1.3rem;
+  }
+  
+  .view-switcher button {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters-sidebar {
+    width: 90%;
+  }
+  
+  .app-header {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .view-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .view-switcher button {
+    flex: 1;
+    max-width: 140px;
+  }
+  
+  .analytics-container {
+    padding: 15px;
+  }
+  
+  .chart-container {
+    padding: 15px;
+  }
+  
+  .summary-card {
+    padding: 15px;
   }
 }

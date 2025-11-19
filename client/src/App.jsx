@@ -4,7 +4,7 @@ import './App.css';
 import { useState, useEffect, useCallback } from 'react';
 import FiltersPanel from './components/FiltersPanel';
 import { fetchSightingsGeoJSON, fetchFilterOptions} from './services/api';
-
+import ufoImage from './assets/logo.png';
 function App() {
   const [currentView, setCurrentView] = useState('map');
   const [sightings, setSightings] = useState([]);
@@ -13,6 +13,7 @@ function App() {
   const [stats, setStats] = useState({ total: 0, filtered: 0, lastUpdate: '' });
   const [loading, setLoading] = useState({ sightings: false, filters: false });
   const [error, setError] = useState(null);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Load filter options on mount
   useEffect(() => {
@@ -40,7 +41,7 @@ function App() {
         setError(null);
 
         // Load sightings 2010 by default
-        const defaultFilters = { year: '2012' };
+        const defaultFilters = { year: '2010' };
         const geoJSON = await fetchSightingsGeoJSON(defaultFilters);
         const features = geoJSON.type === 'FeatureCollection' ? geoJSON.features : [];
         setSightings(features);
@@ -53,7 +54,6 @@ function App() {
       } catch (err) {
         console.error('Error loading default sightings:', err);
         setError('Failed to load default sightings');
-        // Fallback to empty array
         setSightings([]);
       } finally {
         setLoading(prev => ({ ...prev, sightings: false }));
@@ -85,11 +85,12 @@ function App() {
       setSightings([]);
     } finally {
       setLoading(prev => ({ ...prev, sightings: false }));
+      // Close mobile filters after applying
+      setMobileFiltersOpen(false);
     }
   }, []);
 
   const applyFilters = (newFilters) => {
-    // Apply the filters and trigger API call
     setFilters(newFilters);
     loadData(newFilters);
   };
@@ -99,12 +100,19 @@ function App() {
     setFilters(emptyFilters);
     // Load default data when clearing filters
     loadData({ year: '2010' });
+    // Close mobile filters after clearing
+    setMobileFiltersOpen(false);
+  };
+  
+  const toggleMobileFilters = () => {
+    setMobileFiltersOpen(!mobileFiltersOpen);
   };
 
   return (
     <div className="ufo-app">
       <header className="app-header">
         <h1>UFO Sightings Map</h1>
+        <img src={ufoImage} alt="UFO Logo" id="ufo-logo" />
         <nav className="view-switcher">
           <button
             className={currentView === 'map' ? 'active' : ''}
@@ -125,13 +133,14 @@ function App() {
 
       <div className="app-content">
         {/* Filters Panel */}
-        <aside className="filters-sidebar">
+        <aside className={`filters-sidebar ${mobileFiltersOpen ? 'mobile-open' : ''}`}>
           <FiltersPanel
             initialFilters={filters}
             filterOptions={filterOptions}
             loading={loading.filters}
             onApplyFilters={applyFilters}
             onClearFilters={clearFilters}
+            onMobileClose={() => setMobileFiltersOpen(false)}
           />
         </aside>
 
@@ -168,6 +177,15 @@ function App() {
           }
         </main>
       </div>
+
+      {/* Mobile Filter Toggle Button */}
+      <button 
+        className={`mobile-filter-toggle ${mobileFiltersOpen ? 'filter-open' : ''}`}
+        onClick={toggleMobileFilters}
+        type="button"
+      >
+        {mobileFiltersOpen ? '✕' : '☰'}
+      </button>
 
       {/* Stats Footer */}
       <footer className="stats-footer">

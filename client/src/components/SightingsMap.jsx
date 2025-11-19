@@ -3,7 +3,7 @@ import { Icon } from 'leaflet';
 import MarkerClusters from './MarkerClusters';
 import SightingPopup from './SightingPopup';
 import 'leaflet/dist/leaflet.css';
-import markerImage from '../assets/marker.png';
+import markerImage from '../assets/ufo.png';
 import './Map.css';
 // Default props
 const defaultProps = {

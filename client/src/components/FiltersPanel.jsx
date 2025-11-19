@@ -6,7 +6,8 @@ export default function FiltersPanel({
   filterOptions = { shapes: [], countries: [], states: [] },
   loading = false,
   onApplyFilters,
-  onClearFilters
+  onClearFilters,
+  onMobileClose
 }) {
   const [localFilters, setLocalFilters] = useState(initialFilters);
 
@@ -48,16 +49,28 @@ export default function FiltersPanel({
     <div className="filters-panel">
       <div className="filters-header">
         <h3>Filter Sightings</h3>
-        {hasActiveFilters &&
-          <button 
-            className="clear-filters-btn"
-            onClick={clearFilters}
-            type="button"
-            disabled={loading}
-          >
-            Clear All
-          </button>
-        }
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          {hasActiveFilters &&
+            <button 
+              className="clear-filters-btn"
+              onClick={clearFilters}
+              type="button"
+              disabled={loading}
+            >
+              Clear All
+            </button>
+          }
+          {onMobileClose && 
+            <button 
+              className="mobile-close-btn"
+              onClick={onMobileClose}
+              type="button"
+              aria-label="Close filters"
+            >
+              ✕
+            </button>
+          }
+        </div>
       </div>
 
       <div className="filters-content">
