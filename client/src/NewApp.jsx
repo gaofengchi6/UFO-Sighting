@@ -69,6 +69,18 @@ function NewApp() {
             <span>Top countries bar chart placeholder</span>
           </div>
         </section>
+
+        <section className="highlight-section">
+          <h2>Top Shape Observed: Light</h2>
+          <p>
+            Across thousands of sightings, simple lights dominate the reports.
+            This dedicated chart will show how shape popularity rises and falls
+            over time without switching views.
+          </p>
+          <div className="chart-placeholder">
+            <span>Shape distribution bar chart placeholder</span>
+          </div>
+        </section>
       </main>
     </div>
   );
