@@ -1,6 +1,66 @@
+import { useState, useEffect } from 'react';
 import './NewApp.css';
+import { fetchSightingsGeoJSON } from './services/api';
+import StaticMap from './components/StaticMap';
 
 function NewApp() {
+  // Static map data (2013 sightings) - will be passed to StaticMap component
+  const [staticMapSightings, setStaticMapSightings] = useState([]);
+  const [staticMapLoading, setStaticMapLoading] = useState(true);
+  const [staticMapError, setStaticMapError] = useState(null);
+  // Interactive map data (all sightings) - will be used in explore section
+  const [interactiveMapSightings, setInteractiveMapSightings] = useState([]);
+  const [interactiveMapLoading, setInteractiveMapLoading] = useState(true);
+  const [interactiveMapError, setInteractiveMapError] = useState(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadStaticMapData() {
+      try {
+        setStaticMapLoading(true);
+        const geojson = await fetchSightingsGeoJSON({ year: '2013' });
+        if (isMounted) {
+          setStaticMapSightings(geojson?.features || []);
+        }
+      } catch (err) {
+        console.error('Failed to load static map data:', err);
+        if (isMounted) {
+          setStaticMapError('Unable to load map data');
+        }
+      } finally {
+        if (isMounted) {
+          setStaticMapLoading(false);
+        }
+      }
+    }
+
+    async function loadInteractiveMapData() {
+      try {
+        setInteractiveMapLoading(true);
+        const geojson = await fetchSightingsGeoJSON();
+        if (isMounted) {
+          setInteractiveMapSightings(geojson?.features || []);
+        }
+      } catch (err) {
+        console.error('Failed to load interactive map data:', err);
+        if (isMounted) {
+          setInteractiveMapError('Unable to load map data');
+        }
+      } finally {
+        if (isMounted) {
+          setInteractiveMapLoading(false);
+        }
+      }
+    }
+
+    loadStaticMapData();
+    loadInteractiveMapData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
   return (
     <div className="ufo-app">
       <header className="ufo-app__header">
@@ -53,9 +113,11 @@ function NewApp() {
                 explorer kicks in.
               </p>
             </div>
-            <div className="hero-map-placeholder">
-              <span>Static world map placeholder</span>
-            </div>
+            <StaticMap
+              sightings={staticMapSightings}
+              loading={staticMapLoading}
+              error={staticMapError}
+            />
           </section>
         </section>
 
