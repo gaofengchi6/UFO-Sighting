@@ -128,30 +128,106 @@
   font-weight: 600;
 }
 
-.explore-section {
-  margin-top: 32px;
+.interactive-section {
+  margin-top: 48px;
 }
 
-.explore-placeholder ul {
-  list-style: disc;
-  text-align: left;
-  padding-left: 20px;
-  margin: 0 0 16px;
+.interactive-area {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 32px;
 }
 
-.explore-placeholder li {
-  margin-bottom: 10px;
-  color: #cfd8e6;
+.interactive-layout {
+  display: flex;
+  gap: 24px;
 }
 
-.explore-placeholder .cta {
-  margin: 0;
-  color: #f0f4ff;
-  font-weight: 600;
+.interactive-filters {
+  flex: 0 0 280px;
 }
 
-.hero-map-placeholder,
-.explore-placeholder {
+.interactive-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.interactive-map {
+  position: relative;
+  height: 420px;
+}
+
+.interactive-map .leaflet-container {
+  height: 100%;
+  width: 100%;
+}
+
+.interactive-analytics {
+  background: rgba(11, 21, 35, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.interactive-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  color: #8da4c5;
+  font-size: 1rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.error-banner {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  background: rgba(231, 76, 60, 0.9);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  z-index: 5;
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 15, 30, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  gap: 10px;
+  z-index: 4;
+}
+
+.loading-spinner-large {
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #7fd4ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-map-placeholder {
   border-radius: 24px;
   border: 1px dashed rgba(255, 255, 255, 0.3);
   min-height: 280px;
@@ -201,6 +277,18 @@
   .hero-map-placeholder,
   .explore-placeholder {
     min-height: 220px;
+  }
+
+  .interactive-layout {
+    flex-direction: column;
+  }
+
+  .interactive-filters {
+    flex: 1;
+  }
+
+  .interactive-map {
+    height: 320px;
   }
 }
 

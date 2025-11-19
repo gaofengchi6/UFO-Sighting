@@ -3,16 +3,13 @@ import './NewApp.css';
 import { fetchSightingsGeoJSON, fetchRegionCount, fetchShapeDistribution } from './services/api';
 import StaticMap from './components/StaticMap';
 import StaticChart from './components/StaticChart';
+import InteractiveArea from './components/InteractiveArea';
 
 function NewApp() {
   // Static map data (2013 sightings) - will be passed to StaticMap component
   const [staticMapSightings, setStaticMapSightings] = useState([]);
   const [staticMapLoading, setStaticMapLoading] = useState(true);
   const [staticMapError, setStaticMapError] = useState(null);
-  // Interactive map data (all sightings) - will be used in explore section
-  const [interactiveMapSightings, setInteractiveMapSightings] = useState([]);
-  const [interactiveMapLoading, setInteractiveMapLoading] = useState(true);
-  const [interactiveMapError, setInteractiveMapError] = useState(null);
   // Country chart data - for static country bar chart (2013)
   const [countryData, setCountryData] = useState([]);
   const [countryLoading, setCountryLoading] = useState(true);
@@ -44,25 +41,6 @@ function NewApp() {
       } finally {
         if (isMounted) {
           setStaticMapLoading(false);
-        }
-      }
-    }
-
-    async function loadInteractiveMapData() {
-      try {
-        setInteractiveMapLoading(true);
-        const geojson = await fetchSightingsGeoJSON();
-        if (isMounted) {
-          setInteractiveMapSightings(geojson?.features || []);
-        }
-      } catch (err) {
-        console.error('Failed to load interactive map data:', err);
-        if (isMounted) {
-          setInteractiveMapError('Unable to load map data');
-        }
-      } finally {
-        if (isMounted) {
-          setInteractiveMapLoading(false);
         }
       }
     }
@@ -125,7 +103,6 @@ function NewApp() {
     }
 
     loadStaticMapData();
-    loadInteractiveMapData();
     loadCountryData();
     loadStateData();
     loadShapeData();
@@ -239,35 +216,18 @@ function NewApp() {
           </div>
         </section>
 
-        <section className="explore-section">
+        <section className="interactive-section">
           <div className="section-heading">
-            <h2>Investigate the Data</h2>
+            <h2>Interactive Explorer</h2>
             <p>
-              This lower section becomes fully interactive: filters, live map,
-              shape and country charts, and responsive analytics.
+              Apply filters to zero in on specific years, locations, or shapes.
+              The map and analytics stay in sync so you can validate patterns
+              instantly.
             </p>
           </div>
-          <div className="explore-placeholder">
-            <ul>
-              <li>
-                <strong>Map visualization:</strong> pinpoint every sighting,
-                explore clusters, click markers for snapshots.
-              </li>
-              <li>
-                <strong>Shape &amp; country charts:</strong> see which types and
-                locations dominate, compare years, and track changes.
-              </li>
-              <li>
-                <strong>Dynamic filtering:</strong> adjust decade, region, or
-                shape, and watch stats update instantly.
-              </li>
-            </ul>
-            <p className="cta">
-              Your curiosity shapes the story. Scroll down, apply filters, and
-              see the patterns for yourself.
-            </p>
-          </div>
+          <InteractiveArea />
         </section>
+
       </main>
     </div>
   );
