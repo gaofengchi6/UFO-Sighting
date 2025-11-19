@@ -98,7 +98,34 @@
 }
 
 .hero-map-section {
-  margin-bottom: 24px;
+  margin-bottom: 32px;
+}
+
+.peak-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.peak-stat-item h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.peak-stat-item p {
+  margin-bottom: 18px;
+  line-height: 1.7;
+  color: #d4deef;
+}
+
+.section-heading h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 .explore-section {
