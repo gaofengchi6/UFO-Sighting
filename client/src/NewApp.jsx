@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import './NewApp.css';
-import { fetchSightingsGeoJSON } from './services/api';
+import { fetchSightingsGeoJSON, fetchRegionCount } from './services/api';
 import StaticMap from './components/StaticMap';
+import StaticCountryChart from './components/StaticCountryChart';
 
 function NewApp() {
   // Static map data (2013 sightings) - will be passed to StaticMap component
@@ -12,6 +13,10 @@ function NewApp() {
   const [interactiveMapSightings, setInteractiveMapSightings] = useState([]);
   const [interactiveMapLoading, setInteractiveMapLoading] = useState(true);
   const [interactiveMapError, setInteractiveMapError] = useState(null);
+  // Country chart data - for static country bar chart
+  const [countryData, setCountryData] = useState([]);
+  const [countryLoading, setCountryLoading] = useState(true);
+  const [countryError, setCountryError] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -54,8 +59,28 @@ function NewApp() {
       }
     }
 
+    async function loadCountryData() {
+      try {
+        setCountryLoading(true);
+        const data = await fetchRegionCount({ year: '2013' }, 'country');
+        if (isMounted) {
+          setCountryData(data || []);
+        }
+      } catch (err) {
+        console.error('Failed to load country data:', err);
+        if (isMounted) {
+          setCountryError('Unable to load country data');
+        }
+      } finally {
+        if (isMounted) {
+          setCountryLoading(false);
+        }
+      }
+    }
+
     loadStaticMapData();
     loadInteractiveMapData();
+    loadCountryData();
 
     return () => {
       isMounted = false;
@@ -128,9 +153,11 @@ function NewApp() {
             world&rsquo;s UFO hotspot. Population, geography, or culture could
             explain the trend—or maybe something stranger.
           </p>
-          <div className="chart-placeholder">
-            <span>Top countries bar chart placeholder</span>
-          </div>
+          <StaticCountryChart
+            countryData={countryData}
+            loading={countryLoading}
+            error={countryError}
+          />
         </section>
 
         <section className="highlight-section">
