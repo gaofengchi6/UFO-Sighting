@@ -2,7 +2,7 @@ import './NewApp.css';
 
 function NewApp() {
   return (
-    <div className="new-app">
+    <div className="ufo-app">
       <header className="ufo-app__header">
         <div className="ufo-app__title-group">
           <p className="eyebrow">UFO Sightings Explorer</p>
@@ -42,20 +42,21 @@ function NewApp() {
             surge in reports from every continent surfaced. Was it cultural,
             technological, or something truly unexplained?
           </p>
-        </section>
+        
 
-        <section className="hero-map-section">
-          <div className="section-heading">
-            <h2>Global Snapshot</h2>
-            <p>
-              A static map will highlight aggregate activity and clusters across
-              the world. This scene sets the stage before the interactive
-              explorer kicks in.
-            </p>
-          </div>
-          <div className="hero-map-placeholder">
-            <span>Static world map placeholder</span>
-          </div>
+          <section className="hero-map-section">
+            <div className="section-heading">
+              <h2>Global Snapshot</h2>
+              <p>
+                A static map will highlight aggregate activity and clusters across
+                the world. This scene sets the stage before the interactive
+                explorer kicks in.
+              </p>
+            </div>
+            <div className="hero-map-placeholder">
+              <span>Static world map placeholder</span>
+            </div>
+          </section>
         </section>
 
         <section className="highlight-section">
