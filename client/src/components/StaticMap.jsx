@@ -22,8 +22,8 @@ function StaticMap({
   sightings = [],
   loading = false,
   error = null,
-  center = [40, -95],
-  zoom = 3,
+  center = [20, 0],
+  zoom = 2,
   tileUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
   attribution =
     '&copy; <a href="https://carto.com/attributions">CARTO</a> | &copy; OpenStreetMap contributors',
