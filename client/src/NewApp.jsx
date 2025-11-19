@@ -43,6 +43,20 @@ function NewApp() {
             technological, or something truly unexplained?
           </p>
         </section>
+
+        <section className="hero-map-section">
+          <div className="section-heading">
+            <h2>Global Snapshot</h2>
+            <p>
+              A static map will highlight aggregate activity and clusters across
+              the world. This scene sets the stage before the interactive
+              explorer kicks in.
+            </p>
+          </div>
+          <div className="hero-map-placeholder">
+            <span>Static world map placeholder</span>
+          </div>
+        </section>
       </main>
     </div>
   );
