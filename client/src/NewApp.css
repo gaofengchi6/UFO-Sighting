@@ -130,9 +130,12 @@
 
 .interactive-section {
   margin-top: 48px;
+  margin-bottom: 32px;
 }
 
 .interactive-area {
+  width: 130%;
+  margin-left: -20%;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
@@ -142,6 +145,7 @@
 .interactive-layout {
   display: flex;
   gap: 24px;
+  align-items: stretch;
 }
 
 .interactive-filters {
@@ -157,12 +161,13 @@
 
 .interactive-map {
   position: relative;
-  height: 420px;
+  height: 500px;
 }
 
 .interactive-map .leaflet-container {
-  height: 100%;
-  width: 100%;
+  height: 100% !important;
+  width: 100% !important;
+  flex: none !important;
 }
 
 .interactive-overlay {
@@ -180,10 +185,10 @@
 }
 
 .interactive-analytics {
-  background: rgba(11, 21, 35, 0.65);
+  background: rgba(11, 21, 35, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  padding: 20px;
+  padding: 18px;
 }
 
 .interactive-placeholder {
@@ -198,6 +203,156 @@
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
   border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+/* Analytics View Styles */
+.analytics-view {
+  max-width: 100%;
+}
+
+.analytics-header {
+  margin-bottom: 30px;
+}
+
+.analytics-header h2 {
+  color: #ffffff;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.analytics-description {
+  color: #d4deef;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.analytics-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.summary-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-card.loading {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-skeleton {
+  width: 80%;
+  height: 60px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.card-label {
+  font-size: 0.9rem;
+  color: #a8b9d6;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.chart-container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.chart-header h3 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.chart-view-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.chart-view-buttons button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cfd8e6;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.chart-view-buttons button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.chart-view-buttons button.active {
+  background: rgba(127, 212, 255, 0.3);
+  color: #ffffff;
+  border-color: rgba(127, 212, 255, 0.5);
+  font-weight: 600;
+}
+
+.chart-wrapper {
+  height: 300px;
+  position: relative;
+}
+
+.chart-loading,
+.chart-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #a8b9d6;
+}
+
+.chart-error {
+  color: #e74c3c;
 }
 
 .error-banner {
@@ -288,6 +443,11 @@
     padding: 32px 20px 60px;
   }
 
+  .interactive-area {
+    width: 100%;
+    padding: 24px;
+  }
+
   .hero-map-placeholder,
   .explore-placeholder {
     min-height: 220px;
@@ -302,7 +462,7 @@
   }
 
   .interactive-map {
-    height: 320px;
+    height: 300px;
   }
 }
 
