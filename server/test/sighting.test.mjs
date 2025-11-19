@@ -4,7 +4,7 @@ import * as chai from 'chai';
 import sinon from 'sinon';
 import request from 'supertest';
 import express from 'express';
-
+process.env.NODE_ENV = 'test';
 import sightingRouter from '../routers/sighting.js';
 import { db } from '../db/db.js';
 const { expect } = chai;
