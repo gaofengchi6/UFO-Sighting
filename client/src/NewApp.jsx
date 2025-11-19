@@ -81,6 +81,36 @@ function NewApp() {
             <span>Shape distribution bar chart placeholder</span>
           </div>
         </section>
+
+        <section className="explore-section">
+          <div className="section-heading">
+            <h2>Investigate the Data</h2>
+            <p>
+              This lower section becomes fully interactive: filters, live map,
+              shape and country charts, and responsive analytics.
+            </p>
+          </div>
+          <div className="explore-placeholder">
+            <ul>
+              <li>
+                <strong>Map visualization:</strong> pinpoint every sighting,
+                explore clusters, click markers for snapshots.
+              </li>
+              <li>
+                <strong>Shape &amp; country charts:</strong> see which types and
+                locations dominate, compare years, and track changes.
+              </li>
+              <li>
+                <strong>Dynamic filtering:</strong> adjust decade, region, or
+                shape, and watch stats update instantly.
+              </li>
+            </ul>
+            <p className="cta">
+              Your curiosity shapes the story. Scroll down, apply filters, and
+              see the patterns for yourself.
+            </p>
+          </div>
+        </section>
       </main>
     </div>
   );
