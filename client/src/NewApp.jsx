@@ -16,7 +16,26 @@ function NewApp() {
           </p>
         </div>
       </header>
-
+    
+      <main className="ufo-app__content">
+        <section className="story-section">
+          <p>
+            Instead of isolated encounters, this story looks at the patterns.
+            Are there years when people spotted more UFOs than ever before? Are
+            certain shapes—discs, triangles, lights—more common, and do they
+            surge at specific times? Do particular countries consistently report
+            more sightings, or do hotspots emerge in unexpected places?
+          </p>
+          <p>
+            As you scroll, the narrative unfolds from a calm global snapshot to
+            a hands-on investigation. It begins with the peak year, flows into a
+            worldwide map, highlights the most active country, and closes with
+            the most reported shape before handing control to the interactive
+            explorer.
+          </p>
+        </section>
+        
+      </main>
     </div>
   );
 }
