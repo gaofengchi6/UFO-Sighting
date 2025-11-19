@@ -19,16 +19,21 @@ ChartJS.register(
 );
 
 /**
- * StaticCountryChart
- * ------------------
- * A non-interactive bar chart component that displays top countries
- * by UFO sighting count. No view switching - just displays country data.
+ * StaticChart
+ * ------------
+ * A reusable non-interactive bar chart component that displays
+ * data in a bar chart format. No view switching - just displays data.
+ * 
+ * @param {Array} data - Array of objects with _id and count properties
+ * @param {boolean} loading - Loading state
+ * @param {string|null} error - Error message
+ * @param {Function} formatLabel - Optional function to format labels (default: uppercase)
  */
-function StaticCountryChart({ countryData = [], loading = false, error = null }) {
+function StaticChart({ data = [], loading = false, error = null, formatLabel = null }) {
   if (loading) {
     return (
       <div className="static-chart-loading">
-        Loading country data...
+        Loading chart data...
       </div>
     );
   }
@@ -41,16 +46,19 @@ function StaticCountryChart({ countryData = [], loading = false, error = null })
     );
   }
 
-  if (!countryData || countryData.length === 0) {
+  if (!data || data.length === 0) {
     return (
       <div className="static-chart-error">
-        No country data available
+        No data available
       </div>
     );
   }
 
-  const displayData = countryData.slice(0, 20);
-  const labels = displayData.map((item) => item._id?.toUpperCase() || 'Unknown');
+  const displayData = data.slice(0, 20);
+  const labels = displayData.map((item) => {
+    const rawLabel = item._id || 'Unknown';
+    return formatLabel ? formatLabel(rawLabel) : rawLabel.toUpperCase();
+  });
   const counts = displayData.map((item) => item.count || 0);
 
   const chartData = {
@@ -94,5 +102,5 @@ function StaticCountryChart({ countryData = [], loading = false, error = null })
   );
 }
 
-export default StaticCountryChart;
+export default StaticChart;
 

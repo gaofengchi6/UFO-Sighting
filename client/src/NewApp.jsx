@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import './NewApp.css';
-import { fetchSightingsGeoJSON, fetchRegionCount } from './services/api';
+import { fetchSightingsGeoJSON, fetchRegionCount, fetchShapeDistribution } from './services/api';
 import StaticMap from './components/StaticMap';
-import StaticCountryChart from './components/StaticCountryChart';
+import StaticChart from './components/StaticChart';
 
 function NewApp() {
   // Static map data (2013 sightings) - will be passed to StaticMap component
@@ -13,10 +13,18 @@ function NewApp() {
   const [interactiveMapSightings, setInteractiveMapSightings] = useState([]);
   const [interactiveMapLoading, setInteractiveMapLoading] = useState(true);
   const [interactiveMapError, setInteractiveMapError] = useState(null);
-  // Country chart data - for static country bar chart
+  // Country chart data - for static country bar chart (2013)
   const [countryData, setCountryData] = useState([]);
   const [countryLoading, setCountryLoading] = useState(true);
   const [countryError, setCountryError] = useState(null);
+  // State chart data - for static state bar chart (2013)
+  const [stateData, setStateData] = useState([]);
+  const [stateLoading, setStateLoading] = useState(true);
+  const [stateError, setStateError] = useState(null);
+  // Shape chart data - for static shape bar chart (2013)
+  const [shapeData, setShapeData] = useState([]);
+  const [shapeLoading, setShapeLoading] = useState(true);
+  const [shapeError, setShapeError] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -78,9 +86,49 @@ function NewApp() {
       }
     }
 
+    async function loadStateData() {
+      try {
+        setStateLoading(true);
+        const data = await fetchRegionCount({ year: '2013' }, 'state');
+        if (isMounted) {
+          setStateData(data || []);
+        }
+      } catch (err) {
+        console.error('Failed to load state data:', err);
+        if (isMounted) {
+          setStateError('Unable to load state data');
+        }
+      } finally {
+        if (isMounted) {
+          setStateLoading(false);
+        }
+      }
+    }
+
+    async function loadShapeData() {
+      try {
+        setShapeLoading(true);
+        const data = await fetchShapeDistribution({ year: '2013' });
+        if (isMounted) {
+          setShapeData(data || []);
+        }
+      } catch (err) {
+        console.error('Failed to load shape data:', err);
+        if (isMounted) {
+          setShapeError('Unable to load shape data');
+        }
+      } finally {
+        if (isMounted) {
+          setShapeLoading(false);
+        }
+      }
+    }
+
     loadStaticMapData();
     loadInteractiveMapData();
     loadCountryData();
+    loadStateData();
+    loadShapeData();
 
     return () => {
       isMounted = false;
@@ -153,23 +201,41 @@ function NewApp() {
             world&rsquo;s UFO hotspot. Population, geography, or culture could
             explain the trend—or maybe something stranger.
           </p>
-          <StaticCountryChart
-            countryData={countryData}
+          <StaticChart
+            data={countryData}
             loading={countryLoading}
             error={countryError}
           />
         </section>
 
         <section className="highlight-section">
+          <h2>Most Active State: California</h2>
+          <p>
+            Within the United States, California reported more sightings in 2013
+            than any other state. Explore which states were hotspots during the
+            peak year.
+          </p>
+          <StaticChart
+            data={stateData}
+            loading={stateLoading}
+            error={stateError}
+            formatLabel={(label) => label.toUpperCase()}
+          />
+        </section>
+
+        <section className="highlight-section">
           <h2>Top Shape Observed: Light</h2>
           <p>
-            Across thousands of sightings, simple lights dominate the reports.
-            This dedicated chart will show how shape popularity rises and falls
-            over time without switching views.
+            Across thousands of sightings in 2013, simple lights dominate the
+            reports. This chart shows which shapes were most commonly reported
+            during the peak year.
           </p>
-          <div className="chart-placeholder">
-            <span>Shape distribution bar chart placeholder</span>
-          </div>
+          <StaticChart
+            data={shapeData}
+            loading={shapeLoading}
+            error={shapeError}
+            formatLabel={(label) => label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()}
+          />
         </section>
 
         <section className="explore-section">
