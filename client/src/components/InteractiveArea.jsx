@@ -75,40 +75,39 @@ function InteractiveArea() {
         </aside>
         <div className="interactive-main">
           <div className="interactive-map">
-            {hasAppliedFilters ? (
-              <>
-                <SightingsMap
-                  sightings={sightings}
-                  center={[40, -98]}
-                  zoom={4}
-                  clusterOptions={{
-                    maxClusterRadius: 60,
-                    spiderfyOnMaxZoom: true,
-                    showCoverageOnHover: true
-                  }}
-                />
-                {error && <div className="error-banner">{error}</div>}
-                {loading.map && (
-                  <div className="loading-overlay">
-                    <div className="loading-spinner-large"></div>
-                    <p>Loading sightings...</p>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="interactive-placeholder">
-                <p>Apply filters to explore the data</p>
+            <SightingsMap
+              sightings={sightings}
+              center={[40, -98]}
+              zoom={4}
+              clusterOptions={{
+                maxClusterRadius: 60,
+                spiderfyOnMaxZoom: true,
+                showCoverageOnHover: true
+              }}
+            />
+            {hasAppliedFilters ?
+              null
+              :
+              <div className="interactive-overlay">
+                <p>Please pick a filter to load sightings.</p>
               </div>
-            )}
+            }
+            {error && <div className="error-banner">{error}</div>}
+            {loading.map &&
+              <div className="loading-overlay">
+                <div className="loading-spinner-large"></div>
+                <p>Loading sightings...</p>
+              </div>
+            }
           </div>
           <div className="interactive-analytics">
-            {hasAppliedFilters ? (
+            {hasAppliedFilters ?
               <AnalyticsView filters={filters} />
-            ) : (
+              :
               <div className="interactive-placeholder">
-                <p>Apply filters to see analytics</p>
+                <p>Please pick a filter to load analytics.</p>
               </div>
-            )}
+            }
           </div>
         </div>
       </div>
