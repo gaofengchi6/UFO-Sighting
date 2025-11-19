@@ -34,7 +34,15 @@ function NewApp() {
             explorer.
           </p>
         </section>
-        
+
+        <section className="highlight-section">
+          <h2>Peak Sighting Year: 2013</h2>
+          <p>
+            2013 recorded the highest number of submissions in our dataset. A
+            surge in reports from every continent surfaced. Was it cultural,
+            technological, or something truly unexplained?
+          </p>
+        </section>
       </main>
     </div>
   );
