@@ -225,10 +225,12 @@ function NewApp() {
               instantly.
             </p>
           </div>
-          <InteractiveArea />
         </section>
 
       </main>
+      {/* Moved outside of the interactive section so that it takes 80% of the width of 
+      `ufo-app__content` instead. */}
+      <InteractiveArea />
     </div>
   );
 }
