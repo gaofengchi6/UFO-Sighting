@@ -57,6 +57,18 @@ function NewApp() {
             <span>Static world map placeholder</span>
           </div>
         </section>
+
+        <section className="highlight-section">
+          <h2>Most Active Country: United States</h2>
+          <p>
+            With more reports than anywhere else, the United States became the
+            world&rsquo;s UFO hotspot. Population, geography, or culture could
+            explain the trend—or maybe something stranger.
+          </p>
+          <div className="chart-placeholder">
+            <span>Top countries bar chart placeholder</span>
+          </div>
+        </section>
       </main>
     </div>
   );
