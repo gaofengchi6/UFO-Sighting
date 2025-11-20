@@ -79,11 +79,8 @@ function InteractiveArea() {
               sightings={sightings}
               center={[40, -98]}
               zoom={4}
-              clusterOptions={{
-                maxClusterRadius: 60,
-                spiderfyOnMaxZoom: true,
-                showCoverageOnHover: true
-              }}
+              loading={loading.map}
+              className="interactive-map-container"
             />
             {hasAppliedFilters ?
               null
@@ -93,12 +90,6 @@ function InteractiveArea() {
               </div>
             }
             {error && <div className="error-banner">{error}</div>}
-            {loading.map &&
-              <div className="loading-overlay">
-                <div className="loading-spinner-large"></div>
-                <p>Loading sightings...</p>
-              </div>
-            }
           </div>
           <div className="interactive-analytics">
             {hasAppliedFilters ?
@@ -116,4 +107,3 @@ function InteractiveArea() {
 }
 
 export default InteractiveArea;
-

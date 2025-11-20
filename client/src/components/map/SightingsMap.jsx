@@ -13,7 +13,8 @@ const SightingsMap = ({
   tileUrl = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   onMarkerClick,
   className = '',
-  style = {}
+  style = {},
+  loading = false
 }) => {
   const mapRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -115,14 +116,22 @@ const SightingsMap = ({
       markersRef.current.forEach(m => map.removeLayer(m));
       markersRef.current.clear();
     };
-  }, [sightings, onMarkerClick]);
+  }, [sightings, onMarkerClick, loading]);
 
   return (
-    <div
-      ref={mapRef}
-      className={className}
-      style={{ height: '100%', width: '100%', ...style }}
-    />
+    <div className={`map-container ${className}`} style={style}>
+      <div
+        ref={mapRef}
+        className="leaflet-map-inner"
+        style={{ height: '100%', width: '100%' }}
+      />
+      {loading &&
+        <div className="map-loading-overlay">
+          <div className="loading-spinner-large"></div>
+          <p>Loading sightings...</p>
+        </div>
+      }
+    </div>
   );
 };
 
