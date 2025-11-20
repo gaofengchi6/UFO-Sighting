@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import FiltersPanel from './FiltersPanel';
-import SightingsMap from './SightingsMap';
+import SightingsMap from './map/SightingsMap';
 import AnalyticsView from './AnalyticsView';
 import { fetchSightingsGeoJSON, fetchFilterOptions } from '../services/api';
 
