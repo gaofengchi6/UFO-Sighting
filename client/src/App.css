@@ -146,7 +146,7 @@
 }
 
 .interactive-area {
-  width: 80%;
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto 48px;
   background: rgba(255, 255, 255, 0.04);

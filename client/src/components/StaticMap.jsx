@@ -3,7 +3,8 @@ import { Icon } from 'leaflet';
 import MarkerClusters from './MarkerClusters';
 import 'leaflet/dist/leaflet.css';
 import './Map.css';
-import markerImage from '../assets/marker.png';
+// user webp for better performance
+import markerImage from '../assets/ufo.webp';
 
 /**
  * StaticMap
