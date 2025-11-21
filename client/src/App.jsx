@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import { fetchSightingsGeoJSON, fetchRegionCount, fetchShapeDistribution } from './services/api';
-import StaticMap from './components/StaticMap';
+import StaticMap from './components/map/StaticMap';
 import StaticChart from './components/StaticChart';
 import InteractiveArea from './components/InteractiveArea';
 

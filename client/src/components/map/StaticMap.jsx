@@ -2,10 +2,9 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import Supercluster from 'supercluster';
 import 'leaflet/dist/leaflet.css';
-import './Map.css';
-import getCoordinates from './map/getCoordinates.js';
-import createClusterMarker from './map/createClusterMarker.js';
-import createSightingMarker from './map/createSightingMarker.js';
+import '../Map.css';
+import getCoordinates from './getCoordinates.js';
+import createClusterMarkerStatic, { createStaticMarker } from './createClusterMarkerStatic.js';
 
 /**
  * StaticMap
@@ -31,6 +30,7 @@ function StaticMap({
 
   useEffect(() => {
     if (!mapRef.current) return;
+    
     mapInstanceRef.current = L.map(mapRef.current, {
       center,
       zoom,
@@ -100,20 +100,18 @@ function StaticMap({
     markersRef.current.forEach(marker => map.removeLayer(marker));
     markersRef.current.clear();
 
-    // Render new clusters
+    // Render new clusters - simple non-interactive circles
     clusters.forEach(cluster => {
       const isCluster = cluster.properties.cluster;
       const [lng, lat] = cluster.geometry.coordinates;
+      const id = isCluster ? `cluster-${cluster.id}` : `marker-${cluster.properties.id}`;
       
       const marker = isCluster
-        ? createClusterMarker(cluster, lat, lng, currentZoom, supercluster, map, markersRef)
-        : createSightingMarker(cluster, lat, lng);
-
-      if (marker) {
-        const id = isCluster ? `cluster-${cluster.id}` : `marker-${cluster.properties.id}`;
-        markersRef.current.set(id, marker);
-        marker.addTo(map);
-      }
+        ? createClusterMarkerStatic(cluster, lat, lng)
+        : createStaticMarker(lat, lng);
+      
+      markersRef.current.set(id, marker);
+      marker.addTo(map);
     });
   }, [sightings, loading, error]);
 
@@ -124,10 +122,11 @@ function StaticMap({
       <div
         ref={mapRef}
         className="static-map__canvas leaflet-map-inner"
-        style={{ height: '100%', width: '100%' }}
+        style={{ height: '500px', width: '100%' }}
       />
     </div>
   );
 }
 
 export default StaticMap;
+
