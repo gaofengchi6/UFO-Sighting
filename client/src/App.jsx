@@ -247,6 +247,25 @@ function App() {
       }>
         <InteractiveArea />
       </Suspense>
+      <footer>
+        <div className="footer-attribution">
+          <div className="footer-team">
+            <span>By Alexander Roxas & Fengchi Gao</span>
+          </div>
+          <div className="footer-data-source">
+            <span>Data from </span>
+            <a
+              href="https://nuforc.org/databank/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              National UFO Reporting Center (NUFORC)
+            </a>
+          </div>
+        </div>
+      </footer>
+      
     </div>
   );
 }
