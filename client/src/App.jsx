@@ -1,9 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import './App.css';
 import { fetchSightingsGeoJSON, fetchRegionCount, fetchShapeDistribution } from './services/api';
-import StaticMap from './components/map/StaticMap';
-import StaticChart from './components/StaticChart';
-import InteractiveArea from './components/InteractiveArea';
+
+// Lazy load components that aren't immediately visible to reduce initial bundle size
+const StaticMap = lazy(() => import('./components/map/StaticMap'));
+const StaticChart = lazy(() => import('./components/StaticChart'));
+const InteractiveArea = lazy(() => import('./components/InteractiveArea'));
 
 function App() {
   // Static map data (2013 sightings) - will be passed to StaticMap component
@@ -161,11 +163,13 @@ function App() {
                 during 2013. Population, geography, or culture could explain the
                 trend—or maybe something stranger.
               </p>
-              <StaticChart
-                data={countryData}
-                loading={countryLoading}
-                error={countryError}
-              />
+              <Suspense fallback={<div className="static-chart-loading">Loading chart...</div>}>
+                <StaticChart
+                  data={countryData}
+                  loading={countryLoading}
+                  error={countryError}
+                />
+              </Suspense>
             </div>
 
             <div className="peak-stat-item">
@@ -174,12 +178,14 @@ function App() {
                 Within the United States, California led with the most reports
                 during the peak year. Explore which states were hotspots.
               </p>
-              <StaticChart
-                data={stateData}
-                loading={stateLoading}
-                error={stateError}
-                formatLabel={(label) => label.toUpperCase()}
-              />
+              <Suspense fallback={<div className="static-chart-loading">Loading chart...</div>}>
+                <StaticChart
+                  data={stateData}
+                  loading={stateLoading}
+                  error={stateError}
+                  formatLabel={(label) => label.toUpperCase()}
+                />
+              </Suspense>
             </div>
 
             <div className="peak-stat-item">
@@ -189,14 +195,16 @@ function App() {
                 the reports. This chart shows which shapes were most commonly
                 reported during the peak year.
               </p>
-              <StaticChart
-                data={shapeData}
-                loading={shapeLoading}
-                error={shapeError}
-                formatLabel={(label) =>
-                  label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
-                }
-              />
+              <Suspense fallback={<div className="static-chart-loading">Loading chart...</div>}>
+                <StaticChart
+                  data={shapeData}
+                  loading={shapeLoading}
+                  error={shapeError}
+                  formatLabel={(label) =>
+                    label.charAt(0).toUpperCase() + label.slice(1).toLowerCase()
+                  }
+                />
+              </Suspense>
             </div>
           </div>
 
@@ -208,11 +216,13 @@ function App() {
                 the world during the peak year.
               </p>
             </div>
-            <StaticMap
-              sightings={staticMapSightings}
-              loading={staticMapLoading}
-              error={staticMapError}
-            />
+            <Suspense fallback={<div className="static-map__loading">Loading map...</div>}>
+              <StaticMap
+                sightings={staticMapSightings}
+                loading={staticMapLoading}
+                error={staticMapError}
+              />
+            </Suspense>
           </section>
         </section>
 
@@ -230,7 +240,11 @@ function App() {
       </main>
       {/* Moved outside of the interactive section so that it takes 80% of the width of 
       `ufo-app__content` instead. */}
-      <InteractiveArea />
+      <Suspense fallback={
+        <div className="interactive-placeholder">Loading interactive explorer...</div>
+      }>
+        <InteractiveArea />
+      </Suspense>
     </div>
   );
 }
