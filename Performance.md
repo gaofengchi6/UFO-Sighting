@@ -61,8 +61,6 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 - After change
 - ![after_screenshots](/screenshots/unused_js_after.png)
 
-
-
 ### Reduce Enormous Network Payloads
 
 - Lead: Alexander Roxas
@@ -93,5 +91,5 @@ The baseline showed a total network payload of 5,690 KiB, with the GeoJSON file 
 - Compress the image, reduce both image resolution and size
 - After the improvement the ufo.webp became only 1.15 KB and fixes the issue.
 
-## Conlcusion
-The map change has the greatest and the most direct impact on the performance.
+## Conclusion
+The map change has the greatest and the most direct impact on the performance. Additionally, reducing the network payload greatly increased the performance by significantly decreasing the amount of data that needs to be transferred and parsed. The combination of gzip compression, coordinate precision reduction, and minimal GeoJSON mode reduced the payload from over 5MB to a much smaller size, resulting in faster page loads and better user experience, especially on mobile connections.
