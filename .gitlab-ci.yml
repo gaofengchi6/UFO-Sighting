@@ -10,13 +10,13 @@ workflow:
     - if: $CI_COMMIT_TAG
   # commit made to the default branch (usually main)
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-
     - if: $CI_COMMIT_BRANCH == "staging"
 
 stages:
   - lint
   - build
   - test
+  - release
   - deploy
 
 # default section is like putting a copy of these lines in every job  
@@ -61,16 +61,30 @@ build-frontend:
   stage: build
   script:
     - cd client && npm run build
-  only:
-    refs:
-      - main
-      - master
-      - staging
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "staging"
   artifacts:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/build
+      - client/dist
+
+build-app-archive:
+  stage: release
+  variables:
+    RELEASE_FILE: release-$CI_PROJECT_NAME-$CI_COMMIT_TAG-$CI_COMMIT_SHORT_SHA.tar.gz
+  dependencies:
+    - build-frontend
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - cd server && npm ci --omit=dev && cd ..
+  script:
+    - tar -zcvf $RELEASE_FILE --exclude='server/.npm' --exclude='server/test' --exclude='server/node_modules/.cache' --exclude='server/db/data' server/ client/dist/ README.md package.json
+  artifacts:
+    expire_in: 7 days
+    paths:
+      - $RELEASE_FILE
 
 # test api
 test-api:
