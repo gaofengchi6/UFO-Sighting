@@ -67,7 +67,7 @@ build-frontend:
       - main
       - master
       - staging
-      - $CI_COMMIT_BRANCH == "AWSCI"
+      - AWSCI
   artifacts:
     expire_in: 1 days
     when: on_success
