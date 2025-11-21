@@ -37,27 +37,37 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 - After change
 - ![after_screenshots](/screenshots/cache_after.png)
 
+### Reduce Unused JavaScript
+
+- Lead: Alexander Roxas
+- Link: [App.jsx lazy loading implementation](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/client/src/App.jsx#L1-L6) and [package.json changes](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/client/package.json)
+
+**What was done:** 
+1. Removed unused npm packages that were being bundled but never executed:
+   - `react-leaflet` - Not used since we switched to direct Leaflet API
+   - `react-leaflet-markercluster` - Not used after implementing Supercluster
+   - `leaflet.markercluster` - Not used after removing MarkerClusters component
+
+2. Implemented code splitting using [React.lazy()](https://react.dev/reference/react/lazy) and [Suspense](https://react.dev/reference/react/Suspense) to defer loading of heavy components until they are needed:
+   - `StaticMap` - Contains Leaflet library (~200KB+)
+   - `StaticChart` - Contains Chart.js library (~200KB+)
+   - `InteractiveArea` - Contains SightingsMap and other interactive components
+
+**Impact:** Reduced unused JavaScript by removing unused dependencies and deferring heavy library loading. Chart.js and Leaflet libraries are now loaded on-demand rather than in the initial bundle, reducing the amount of JavaScript that needs to be parsed and executed during initial page load.
+
+- Before change
+- ![before_screenshots](/screenshots/unused_js_before.png)
+
+- After change
+- ![after_screenshots](/screenshots/unused_js_after.png)
+
+
+
 ### Improve image format and size
 - ![image_size_format](/screenshots/image_performance.png)
 - Use webp instead of png for our map markers
 - Compress the image, reduce both image resolution and size
 - After the improvement the ufo.webp became only 1.15 KB and fixes the issue.
 
-
 ## Conlcusion
 The map change has the greatest and the most direct impact on the performance.
-### Code Splitting with React.lazy() and Suspense
-
-**Lead:** Alexander Roxas
-
-**What was done:** Implemented code splitting using [React.lazy()](https://react.dev/reference/react/lazy) and [Suspense](https://react.dev/reference/react/Suspense) to defer loading of heavy components until they are needed. The following components were converted to lazy-loaded components:
-- `StaticMap` - Contains Leaflet library (~200KB+)
-- `StaticChart` - Contains Chart.js library (~200KB+)
-- `InteractiveArea` - Contains SightingsMap and other interactive components
-
-These components are now loaded on-demand as users scroll down the page, rather than being included in the initial bundle.
-
-**Impact:** Significantly reduced the initial JavaScript bundle size. Chart.js and Leaflet libraries are no longer loaded upfront, which should reduce the "unused JavaScript" diagnostic in Lighthouse. The initial page load is faster, and components load progressively as users interact with the page.
-
-**Link:** [App.jsx lazy loading implementation](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/client/src/App.jsx#L1-L6)
-
