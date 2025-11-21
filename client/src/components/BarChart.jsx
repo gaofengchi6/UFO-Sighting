@@ -131,11 +131,30 @@ function BarChart({ filters }) {
         text: chartView === 'year' ? 'Sightings by Year' :
           chartView === 'shape' ? 'Sightings by Shape' :
             'Sightings by Country',
+        color: '#2c3e50',
+        font: {
+          size: 16,
+          weight: 'bold',
+        },
       },
     },
     scales: {
+      x: {
+        ticks: {
+          color: '#2c3e50',
+        },
+        grid: {
+          color: '#e0e0e0',
+        },
+      },
       y: {
         beginAtZero: true,
+        ticks: {
+          color: '#2c3e50',
+        },
+        grid: {
+          color: '#e0e0e0',
+        },
       },
     },
   };
