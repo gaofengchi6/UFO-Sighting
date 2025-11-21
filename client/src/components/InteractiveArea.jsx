@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import FiltersPanel from './FiltersPanel';
 import SightingsMap from './map/SightingsMap';
 import AnalyticsView from './AnalyticsView';
@@ -33,7 +33,7 @@ function InteractiveArea() {
     loadFilterOptions();
   }, []);
 
-  const loadSightingsData = useCallback(async (activeFilters) => {
+  async function loadSightingsData(activeFilters) {
     try {
       setLoading((prev) => ({ ...prev, map: true }));
       setError(null);
@@ -47,7 +47,7 @@ function InteractiveArea() {
     } finally {
       setLoading((prev) => ({ ...prev, map: false }));
     }
-  }, []);
+  }
 
   const applyFilters = (newFilters) => {
     setFilters(newFilters);
