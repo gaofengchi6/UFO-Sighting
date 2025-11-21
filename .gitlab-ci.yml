@@ -13,6 +13,8 @@ workflow:
     - if: $CI_COMMIT_BRANCH == "staging"
     - if: $CI_COMMIT_BRANCH == "AWSCI"
 
+    - if: $CI_COMMIT_BRANCH == "AWSCI"
+
 stages:
   - lint
   - build
