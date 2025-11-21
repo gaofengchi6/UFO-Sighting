@@ -67,11 +67,12 @@ build-frontend:
       - main
       - master
       - staging
+      - AWSCI
   artifacts:
     expire_in: 1 days
     when: on_success
     paths:
-      - client/build
+      - client/dist
 
 build-app-archive:
   stage: release
@@ -84,7 +85,7 @@ build-app-archive:
   before_script:
     - cd server && npm ci --omit=dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE --exclude='server/.npm' --exclude='server/test' --exclude='server/node_modules/.cache' --exclude='server/db/data' server/ client/build/ README.md package.json
+    - tar -zcvf $RELEASE_FILE --exclude='server/.npm' --exclude='server/test' --exclude='server/node_modules/.cache' --exclude='server/db/data' server/ client/dist/ README.md package.json
   artifacts:
     expire_in: 7 days
     paths:
