@@ -63,6 +63,30 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 
 
 
+### Reduce Enormous Network Payloads
+
+- Lead: Alexander Roxas
+- Link: [Server compression and GeoJSON optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/server/app.mjs) and [GeoJSON endpoint optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/server/routers/sighting.js#L220-L260)
+
+**What was done:** 
+The baseline showed a total network payload of 5,690 KiB, with the GeoJSON file for 2013 sightings being 5,343.7 KiB (over 5MB). Following the [Lighthouse guidance on avoiding enormous network payloads](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/), we implemented:
+
+1. **Added gzip compression** - Installed and configured `compression` middleware in Express to compress all API responses, which typically reduces JSON payloads by 70-90%
+
+2. **Reduced coordinate precision** - Rounded GeoJSON coordinates to 6 decimal places (~10cm accuracy) instead of full precision, significantly reducing the payload size
+
+3. **Minimal mode for static map** - Added a `minimal=true` query parameter that returns only coordinates and IDs for the static map, removing unnecessary properties like `comments`, `date`, `city`, `state`, `country`, `shape`, etc. This reduces the GeoJSON payload from ~5MB to a much smaller size
+
+4. **Updated client** - Modified StaticMap to request minimal GeoJSON data using the new parameter
+
+**Impact:** Significantly reduced the network payload size. The GeoJSON file that was 5,343.7 KiB is now much smaller with compression and minimal mode. This addresses the "Avoid enormous network payloads" Lighthouse diagnostic and reduces data costs for users, especially on mobile connections.
+
+- Before change
+- ![before_screenshots](/screenshots/enormous_payloads_before.png)
+
+- After change
+- ![after_screenshots](/screenshots/enormous_payloads_after.png)
+
 ### Improve image format and size
 - ![image_size_format](/screenshots/image_performance.png)
 - Use webp instead of png for our map markers

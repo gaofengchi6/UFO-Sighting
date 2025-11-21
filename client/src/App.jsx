@@ -31,7 +31,9 @@ function App() {
     async function loadStaticMapData() {
       try {
         setStaticMapLoading(true);
-        const geojson = await fetchSightingsGeoJSON({ year: '2013' });
+        // Request minimal GeoJSON for static map (coordinates only, no properties)
+        // This significantly reduces payload size from ~5MB to much smaller
+        const geojson = await fetchSightingsGeoJSON({ year: '2013', minimal: 'true' });
         if (isMounted) {
           setStaticMapSightings(geojson?.features || []);
         }

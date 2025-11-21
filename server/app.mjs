@@ -9,10 +9,14 @@
 
 import express from 'express';
 import path from 'path';
+import compression from 'compression';
 import sightingRouter from './routers/sighting.js';
 import statsRouter from './routers/stats.js';
 
 const app = express();
+
+// Enable gzip compression for all responses
+app.use(compression());
 
 const clientDistPath = path.join('..', 'client', 'dist');
 app.use(express.static(clientDistPath));
