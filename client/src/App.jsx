@@ -153,21 +153,6 @@ function App() {
             technological, or something truly unexplained?
           </p>
 
-          <section className="hero-map-section">
-            <div className="section-heading">
-              <h3>Global Snapshot in 2013</h3>
-              <p>
-                A static map highlighting aggregate activity and clusters across
-                the world during the peak year.
-              </p>
-            </div>
-            <StaticMap
-              sightings={staticMapSightings}
-              loading={staticMapLoading}
-              error={staticMapError}
-            />
-          </section>
-
           <div className="peak-stats-grid">
             <div className="peak-stat-item">
               <h3>Most Active Country in 2013</h3>
@@ -214,6 +199,21 @@ function App() {
               />
             </div>
           </div>
+
+          <section className="hero-map-section">
+            <div className="section-heading">
+              <h3>Global Snapshot in 2013</h3>
+              <p>
+                A static map highlighting aggregate activity and clusters across
+                the world during the peak year.
+              </p>
+            </div>
+            <StaticMap
+              sightings={staticMapSightings}
+              loading={staticMapLoading}
+              error={staticMapError}
+            />
+          </section>
         </section>
 
         <section className="interactive-section">

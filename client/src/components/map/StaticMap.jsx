@@ -38,8 +38,7 @@ function StaticMap({
       preferCanvas: true,
       scrollWheelZoom: false,
       doubleClickZoom: false,
-      dragging: false,
-      attributionControl: false
+      dragging: false
     });
 
     L.tileLayer(tileUrl, {
