@@ -6,7 +6,7 @@ A web application for visualizing and analyzing UFO sightings data from around t
 
 ## Project Goal
 Build a full stack app with express API and react front-end.
-Transform raw UFO data into visual display through applying react leaflet, leaflet,  chart.js.
+Transform raw UFO data into visual display through applying react leaflet, leaflet, supercluster, chart.js.
 
 ## Setup
 1. Clone the repo : https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi.git
@@ -34,6 +34,7 @@ PORT='your_port'
 - [React-Leaflet](https://react-leaflet.js.org/)
 - [Chart.js](https://www.chartjs.org/)
 - [Leafletjs](https://leafletjs.com/)
+- [supercluster](https://github.com/mapbox/supercluster)
 
 ### Backend
 - Node.js
