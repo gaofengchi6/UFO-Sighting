@@ -1,7 +1,7 @@
 # Performance of UFO Sightings Explorer
 
 ## Introduction and Methodology
-We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the result varies a lot. We ran all the tests with mobile option, for Render, AWS, and localhost.  For webpagetests, we used newer IOS devices with several different connections from North America, 4G 170ms RTT.
+We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the result varies a lot. We ran all the tests with mobile option, for Render, AWS, and localhost.  For [cachpoint webpage tests](https://portal.catchpoint.com/ui/Symphony/InstantTest/Webpage/), we used newer IOS devices with several different connections from North America, 4G 170ms RTT.
 
 ## Baseline Performance
 
@@ -14,3 +14,35 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 - On the webpagetest, we have generally good results, we were still getting extrtenally referenced css file is blocking page rendering (from leaflet)
 - Static files have inadequate cache settings (some are from our initial fetches, some are openstreetmap)
 - Another huge performance issue that's not detected by the tools is our map performance. We have a large data set with more that 87k GEOjson points, althogh we're not going to load that many points for every options, we want to allow the option to see all the map data.
+
+## Summary of Changes
+
+### Map change to use Leaflet instead of React Leaflet for map, use [supercluster](https://github.com/mapbox/supercluster) instead of react-leaflet-markercluster
+ 
+- Lead: Fengchi Gao
+- [Link to New Map Components](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/tree/staging/client/src/components/map?ref_type=heads)
+
+- Huge performance improvement for map rendering. For our previous version rendering serveral thousands points is fine, but once there's more points it will be crashing the whole page, even the browser will tell us this page is slowing it down. Now the map can handle all 87k + points without issue (but it doesn't look as good as the previous version). This [article](https://andrejgajdos.com/leaflet-developer-guide-to-high-performance-map-visualizations-in-react/) was very helpful. This doesn't make any change to the tools scores, the tools aren't loading more points to test our map.
+
+### Improve caching for Express API by adding cache headers.
+
+- Lead: Fengchi Gao
+- [link to code](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/6ac343dd49e3f7d70659c9873ea55ae08e57060f/server/utils/cacheControl.js)
+
+- Adding cache headers so requests are cached based on the headers.
+
+- Before change
+- ![before_screenshots](/screenshots/cache_before.png)
+
+- After change
+- ![after_screenshots](/screenshots/cache_after.png)
+
+### Improve image format and size
+- ![image_size_format](/screenshots/image_performance.png)
+- Use webp instead of png for our map markers
+- Compress the image, reduce both image resolution and size
+- After the improvement the ufo.webp became only 1.15 KB and fixes the issue.
+
+
+## Conlcusion
+The map change has the greatest and the most direct impact on the performance.
