@@ -63,7 +63,6 @@ build-frontend:
     - cd client && npm run build
   rules:
     - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "staging"
-    - if: $CI_COMMIT_TAG
   artifacts:
     expire_in: 1 days
     when: on_success
