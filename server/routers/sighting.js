@@ -10,8 +10,10 @@
 import express from 'express';
 import { db } from '../db/db.js';
 import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
-
+import { setCacheHeaders, CACHE_DURATION } from '../utils/cacheControl.js';
 const router = express.Router();
+
+
 
 /**
  * @swagger
@@ -77,7 +79,7 @@ const router = express.Router();
  *                     pages:
  *                       type: integer
  *       500:
- *         description: Server error
+ *         description: Server errorzxcv
  *         content:
  *           application/json:
  *             schema:
@@ -88,6 +90,8 @@ const router = express.Router();
  */
 router.get('/', async (req, res) => {
   try{
+    // Set short chache headers (data can change frequently)
+    setCacheHeaders(res, CACHE_DURATION.SHORT);
     // Optional query params for { year, shape, country }
     const query = buildSightingsQuery(req.query);
     const { page = 1, limit = 50 } = req.query;
@@ -215,6 +219,7 @@ router.get('/', async (req, res) => {
  */
 router.get('/geojson', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.MEDIUM);
     const query = buildSightingsQuery(req.query);
     const sightings = await db.getSightingsForGeoJSON(query);
 
@@ -297,6 +302,8 @@ router.get('/geojson', async (req, res) => {
  */
 router.get('/filter-options', async (req, res) => {
   try {
+    // These barely change, so cache for a long time
+    setCacheHeaders(res, CACHE_DURATION.VERY_LONG);
     const [shapes, countries, states] = await Promise.all([
       db.getDistinctValues('shape'),
       db.getDistinctValues('country'),

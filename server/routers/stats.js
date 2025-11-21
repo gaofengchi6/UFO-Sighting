@@ -9,6 +9,7 @@
 import express from 'express';
 import { db } from '../db/db.js';
 import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
+import { setCacheHeaders, CACHE_DURATION } from '../utils/cacheControl.js';
 const router = express.Router();
 
 /**
@@ -95,6 +96,7 @@ const router = express.Router();
  */
 router.get('/region-count', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.LONG);
     const query = buildSightingsQuery(req.query);
     const groupBy = req.query.groupBy || 'country';
     const stats = await db.getRegionStats(query, groupBy);
@@ -176,6 +178,7 @@ router.get('/region-count', async (req, res) => {
  */
 router.get('/shape-distribution', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.LONG);
     const query = buildSightingsQuery(req.query);
     const stats = await db.getShapeDistribution(query);
     res.status(200).json(stats);
@@ -255,6 +258,7 @@ router.get('/shape-distribution', async (req, res) => {
  */
 router.get('/yearly-trends', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.LONG);
     const query = buildSightingsQuery(req.query);
     const trends = await db.getYearlyTrends(query);
     res.status(200).json(trends);
@@ -376,6 +380,7 @@ router.get('/yearly-trends', async (req, res) => {
  */
 router.get('/summary', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.SHORT);
     const query = buildSightingsQuery(req.query);
     const summary = await db.getSummaryStats(query);
     res.status(200).json(summary);
