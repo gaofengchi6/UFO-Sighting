@@ -62,7 +62,8 @@ build-frontend:
   script:
     - cd client && npm run build
   rules:
-    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "staging"
+    - if: $CI_COMMIT_TAG
   artifacts:
     expire_in: 1 days
     when: on_success
@@ -80,7 +81,7 @@ build-app-archive:
   before_script:
     - cd server && npm ci --omit=dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE --exclude='server/test' --exclude='server/db/data' server/ client/dist/ README.md package.json
+    - tar -zcvf $RELEASE_FILE --exclude='server/test' --exclude='server/.npm' --exclude='server/db/data' server/ client/dist/ README.md package.json
   artifacts:
     expire_in: 7 days
     paths:

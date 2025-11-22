@@ -40,7 +40,7 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 ### Reduce Unused JavaScript
 
 - Lead: Alexander Roxas
-- Link: [App.jsx lazy loading implementation](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/client/src/App.jsx#L1-L6) and [package.json changes](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/client/package.json)
+- Link: [App.jsx lazy loading implementation](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/staging/client/src/App.jsx?ref_type=heads#L1) and package changes
 
 **What was done:** 
 1. Removed unused npm packages that were being bundled but never executed:
@@ -64,12 +64,12 @@ We used chrome to run Lighthouse in Incognito tabs. For the Lighthouse, the resu
 ### Reduce Enormous Network Payloads
 
 - Lead: Alexander Roxas
-- Link: [Server compression and GeoJSON optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/server/app.mjs) and [GeoJSON endpoint optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/main/server/routers/sighting.js#L220-L260)
+- Link: [Server compression and GeoJSON optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/staging/server/app.mjs) and [GeoJSON endpoint optimization](https://gitlab.com/dawson-cst-cohort-2026/520/section3/teams/teamalexfengchi/520-project-alexander-fengchi/-/blob/staging/server/routers/sighting.js#L235)
 
 **What was done:** 
 The baseline showed a total network payload of 5,690 KiB, with the GeoJSON file for 2013 sightings being 5,343.7 KiB (over 5MB). Following the [Lighthouse guidance on avoiding enormous network payloads](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/), we implemented:
 
-1. **Added gzip compression** - Installed and configured `compression` middleware in Express to compress all API responses, which typically reduces JSON payloads by 70-90%
+1. **Added gzip compression** - Installed and configured `compression` middleware in Express to compress all API responses, which reduces JSON payloads
 
 2. **Reduced coordinate precision** - Rounded GeoJSON coordinates to 6 decimal places (~10cm accuracy) instead of full precision, significantly reducing the payload size
 
