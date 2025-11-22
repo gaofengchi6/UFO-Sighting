@@ -16,7 +16,6 @@ describe('Sighting Router (Sinon Stub Version)', () => {
   let stubDistinct;
 
   before(() => {
-    process.env.NODE_ENV = 'test';
     app = express();
     app.use('/api/sightings', sightingRouter);
   });

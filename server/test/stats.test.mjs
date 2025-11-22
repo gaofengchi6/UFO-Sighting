@@ -17,7 +17,6 @@ describe('Stats Router (Sinon Stub Version)', () => {
   let stubSummary;
 
   before(() => {
-    process.env.NODE_ENV = 'test';
     app = express();
     app.use('/api/stats', statsRouter);
   });
