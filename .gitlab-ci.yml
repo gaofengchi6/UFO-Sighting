@@ -81,7 +81,7 @@ build-app-archive:
   before_script:
     - cd server && npm ci --omit=dev && cd ..
   script:
-    - tar -zcvf $RELEASE_FILE --exclude='server/test' --exclude='server/db/data' server/ client/dist/ README.md package.json
+    - tar -zcvf $RELEASE_FILE --exclude='server/test' --exclude='server/.npm' --exclude='server/db/data' server/ client/dist/ README.md package.json
   artifacts:
     expire_in: 7 days
     paths:
