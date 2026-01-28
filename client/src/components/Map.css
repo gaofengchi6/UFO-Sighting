@@ -3,6 +3,37 @@
   flex: 2;
 }
 
+.static-map {
+  width: 100%;
+  position: relative;
+}
+
+.static-map__canvas {
+  width: 100%;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(8, 15, 40, 0.35);
+}
+
+.static-map__loading,
+.static-map__error {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.static-map__error {
+  background: rgba(231, 76, 60, 0.85);
+}
+
 .ui-container {
   height: 100%;
   width: 100%;
@@ -22,3 +53,51 @@
   flex: 1;
 }
 
+
+.map-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.leaflet-map-inner {
+  height: 100%;
+  width: 100%;
+}
+
+.map-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(8, 15, 30, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  z-index: 1000;
+  border-radius: 18px;
+}
+
+.map-loading-overlay p {
+  margin-top: 12px;
+  font-size: 1rem;
+  color: #e8f0f8;
+}
+
+
+.interactive-map .loading-overlay {
+  display: none;
+}
+
+
+.interactive-map {
+  position: relative;
+  height: 500px;
+}
+
+.interactive-map .map-container {
+  height: 100%;
+}

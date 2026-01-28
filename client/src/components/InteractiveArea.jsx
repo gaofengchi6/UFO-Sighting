@@ -1,0 +1,109 @@
+import { useState, useEffect } from 'react';
+import FiltersPanel from './FiltersPanel';
+import SightingsMap from './map/SightingsMap';
+import AnalyticsView from './AnalyticsView';
+import { fetchSightingsGeoJSON, fetchFilterOptions } from '../services/api';
+
+function InteractiveArea() {
+  const [filters, setFilters] = useState({});
+  const [sightings, setSightings] = useState([]);
+  const [filterOptions, setFilterOptions] = useState({
+    shapes: [],
+    countries: [],
+    states: []
+  });
+  const [loading, setLoading] = useState({ filters: false, map: false });
+  const [error, setError] = useState(null);
+  const [hasAppliedFilters, setHasAppliedFilters] = useState(false);
+
+  // Load filter options on mount
+  useEffect(() => {
+    const loadFilterOptions = async () => {
+      try {
+        setLoading((prev) => ({ ...prev, filters: true }));
+        const options = await fetchFilterOptions();
+        setFilterOptions(options);
+      } catch (err) {
+        console.error('Error loading filter options:', err);
+        setError('Failed to load filter options');
+      } finally {
+        setLoading((prev) => ({ ...prev, filters: false }));
+      }
+    };
+    loadFilterOptions();
+  }, []);
+
+  async function loadSightingsData(activeFilters) {
+    try {
+      setLoading((prev) => ({ ...prev, map: true }));
+      setError(null);
+      const geojson = await fetchSightingsGeoJSON(activeFilters);
+      const features = geojson.type === 'FeatureCollection' ? geojson.features : [];
+      setSightings(features);
+    } catch (err) {
+      console.error('Error loading sightings:', err);
+      setError('Failed to load sightings data');
+      setSightings([]);
+    } finally {
+      setLoading((prev) => ({ ...prev, map: false }));
+    }
+  }
+
+  const applyFilters = (newFilters) => {
+    setFilters(newFilters);
+    setHasAppliedFilters(true);
+    loadSightingsData(newFilters);
+  };
+
+  const clearFilters = () => {
+    setFilters({});
+    setSightings([]);
+    setHasAppliedFilters(false);
+  };
+
+  return (
+    <div className="interactive-area">
+      <div className="interactive-layout">
+        <aside className="interactive-filters">
+          <FiltersPanel
+            initialFilters={filters}
+            filterOptions={filterOptions}
+            loading={loading.filters}
+            onApplyFilters={applyFilters}
+            onClearFilters={clearFilters}
+          />
+        </aside>
+        <div className="interactive-main">
+          <div className="interactive-map">
+            <SightingsMap
+              sightings={sightings}
+              center={[40, -98]}
+              zoom={4}
+              loading={loading.map}
+              className="interactive-map-container"
+            />
+            {hasAppliedFilters ?
+              null
+              :
+              <div className="interactive-overlay">
+                <p>Please pick a filter to load sightings.</p>
+              </div>
+            }
+            {error && <div className="error-banner">{error}</div>}
+          </div>
+          <div className="interactive-analytics">
+            {hasAppliedFilters ?
+              <AnalyticsView filters={filters} />
+              :
+              <div className="interactive-placeholder">
+                <p>Please pick a filter to load analytics.</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default InteractiveArea;

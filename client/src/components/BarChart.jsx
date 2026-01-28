@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -36,40 +36,37 @@ function BarChart({ filters }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Data loading function - memoized to avoid recreating on every render
-  // Recreates only when filters or chartView changes
-  const loadChartData = useCallback(async (view = chartView) => {
-    try {
-      setLoading(true);
-      setError(null);
-      let data;
-
-      if (view === 'year') {
-        data = await fetchYearlyTrends(filters);
-      } else if (view === 'shape') {
-        data = await fetchShapeDistribution(filters);
-      } else if (view === 'country') {
-        data = await fetchRegionCount(filters, 'country');
-      }
-
-      setChartData(data);
-    } catch (err) {
-      console.error('Error loading chart data:', err);
-      setError('Failed to load chart data');
-    } finally {
-      setLoading(false);
-    }
-  }, [filters, chartView]);
-
-  // Initial data loading and reload when filters change
+  // Initial data loading and reload when filters or chartView change
   useEffect(() => {
+    async function loadChartData() {
+      try {
+        setLoading(true);
+        setError(null);
+        let data;
+
+        if (chartView === 'year') {
+          data = await fetchYearlyTrends(filters);
+        } else if (chartView === 'shape') {
+          data = await fetchShapeDistribution(filters);
+        } else if (chartView === 'country') {
+          data = await fetchRegionCount(filters, 'country');
+        }
+
+        setChartData(data);
+      } catch (err) {
+        console.error('Error loading chart data:', err);
+        setError('Failed to load chart data');
+      } finally {
+        setLoading(false);
+      }
+    }
+
     loadChartData();
-  }, [loadChartData]);
+  }, [filters, chartView]);
 
   // Event handler for view change - user interaction
   const handleViewChange = (view) => {
     setChartView(view);
-    loadChartData(view);
   };
 
   if (loading) {
@@ -134,11 +131,30 @@ function BarChart({ filters }) {
         text: chartView === 'year' ? 'Sightings by Year' :
           chartView === 'shape' ? 'Sightings by Shape' :
             'Sightings by Country',
+        color: '#2c3e50',
+        font: {
+          size: 16,
+          weight: 'bold',
+        },
       },
     },
     scales: {
+      x: {
+        ticks: {
+          color: '#2c3e50',
+        },
+        grid: {
+          color: '#e0e0e0',
+        },
+      },
       y: {
         beginAtZero: true,
+        ticks: {
+          color: '#2c3e50',
+        },
+        grid: {
+          color: '#e0e0e0',
+        },
       },
     },
   };

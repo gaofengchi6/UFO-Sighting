@@ -14,7 +14,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-process.loadEnvFile();
+if (process.env.NODE_ENV !== 'test') {
+  process.loadEnvFile('../../.env');
+}
+
 
 /**
  * Imports the complete UFO dataset from a CSV file into MongoDB.
@@ -37,27 +40,7 @@ async function importUFOData() {
   fs.createReadStream(filePath).
     pipe(csv()).
     on('data', row => {
-      const lat = parseFloat(row.latitude);
-      const lon = parseFloat(row.longitude);
-
-      if (!isNaN(lat) && !isNaN(lon) && lat !== 0 && lon !== 0) {
-        results.push({
-          date: row.datetime,
-          city: row.city,
-          state: row.state,
-          country: row.country,
-          shape: row.shape,
-          durationSeconds: row.duration_seconds,
-          durationHM: row.duration_hours_or_min,
-          comments: row.comments,
-          datePosted: row.datePosted,
-          // GeoJSON format for location
-          location: {
-            type: 'Point',
-            coordinates: [lon, lat]
-          }
-        });
-      }
+      results.push(transformCSVRow(row));
     }).
     on('end', async () => {
       try {
@@ -70,6 +53,28 @@ async function importUFOData() {
         await db.close();
       }
     });
+}
+export function transformCSVRow(row) {
+  const lat = parseFloat(row.latitude);
+  const lon = parseFloat(row.longitude);
+  if (isNaN(lat) || isNaN(lon) || lat === 0 || lon === 0) {
+    return null;
+  }
+  return {
+    date: row.datetime,
+    city: row.city,
+    state: row.state,
+    country: row.country,
+    shape: row.shape,
+    durationSeconds: row.duration_seconds,
+    durationHM: row.duration_hours_or_min,
+    comments: row.comments,
+    datePosted: row.datePosted,
+    location: {
+      type: 'Point',
+      coordinates: [lon, lat]
+    }
+  };
 }
 
 

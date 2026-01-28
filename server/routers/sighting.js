@@ -10,8 +10,10 @@
 import express from 'express';
 import { db } from '../db/db.js';
 import { buildSightingsQuery } from '../utils/buildSightingsQuery.js';
-
+import { setCacheHeaders, CACHE_DURATION } from '../utils/cacheControl.js';
 const router = express.Router();
+
+
 
 /**
  * @swagger
@@ -77,7 +79,7 @@ const router = express.Router();
  *                     pages:
  *                       type: integer
  *       500:
- *         description: Server error
+ *         description: Server errorzxcv
  *         content:
  *           application/json:
  *             schema:
@@ -88,6 +90,8 @@ const router = express.Router();
  */
 router.get('/', async (req, res) => {
   try{
+    // Set short chache headers (data can change frequently)
+    setCacheHeaders(res, CACHE_DURATION.SHORT);
     // Optional query params for { year, shape, country }
     const query = buildSightingsQuery(req.query);
     const { page = 1, limit = 50 } = req.query;
@@ -158,6 +162,14 @@ router.get('/', async (req, res) => {
  *           type: string
  *         description: End year for range filter
  *         example: "2020"
+ *       - in: query
+ *         name: minimal
+ *         schema:
+ *           type: string
+ *           enum: ["true", "false"]
+ *         description: If "true", returns only coordinates and id 
+ *                     which reduces payload size significantly
+ *         example: "false"
  *     responses:
  *       200:
  *         description: Successfully retrieved sightings as GeoJSON
@@ -215,30 +227,42 @@ router.get('/', async (req, res) => {
  */
 router.get('/geojson', async (req, res) => {
   try {
+    setCacheHeaders(res, CACHE_DURATION.MEDIUM);
     const query = buildSightingsQuery(req.query);
     const sightings = await db.getSightingsForGeoJSON(query);
+    
+    // Check if minimal data is requested (for static maps that don't need all properties)
+    const minimal = req.query.minimal === 'true';
+    
+    // Reduce coordinate precision to 6 decimal places (~10cm accuracy, saves significant space)
+    const roundCoordinate = (coord) => parseFloat(coord.toFixed(6));
 
     const geoJSON = {
       type: 'FeatureCollection',
-      features: sightings.map(sighting => ({
-        type: 'Feature',
-        geometry: sighting.location || {
-          type: 'Point',
-          coordinates: [0, 0]
-        },
-        properties: {
-          id: sighting._id,
-          date: sighting.date, 
-          city: sighting.city,
-          state: sighting.state,
-          country: sighting.country,
-          shape: sighting.shape,
-          durationSeconds: sighting.durationSeconds,
-          durationHoursOrMin: sighting.durationHoursOrMin,
-          comments: sighting.comments,
-          datePosted: sighting.datePosted
-        }
-      })).filter(feature => 
+      features: sightings.map(sighting => {
+        const coords = sighting.location?.coordinates || [0, 0];
+        return {
+          type: 'Feature',
+          geometry: {
+            type: 'Point',
+            coordinates: [roundCoordinate(coords[0]), roundCoordinate(coords[1])]
+          },
+          properties: minimal ? {
+            id: sighting._id
+          } : {
+            id: sighting._id,
+            date: sighting.date, 
+            city: sighting.city,
+            state: sighting.state,
+            country: sighting.country,
+            shape: sighting.shape,
+            durationSeconds: sighting.durationSeconds,
+            durationHoursOrMin: sighting.durationHoursOrMin,
+            comments: sighting.comments,
+            datePosted: sighting.datePosted
+          }
+        };
+      }).filter(feature => 
         feature.geometry.coordinates[0] !== 0 && 
         feature.geometry.coordinates[1] !== 0
       )
@@ -297,6 +321,8 @@ router.get('/geojson', async (req, res) => {
  */
 router.get('/filter-options', async (req, res) => {
   try {
+    // These barely change, so cache for a long time
+    setCacheHeaders(res, CACHE_DURATION.VERY_LONG);
     const [shapes, countries, states] = await Promise.all([
       db.getDistinctValues('shape'),
       db.getDistinctValues('country'),
